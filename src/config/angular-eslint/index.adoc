@@ -53,17 +53,17 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 |
 | Error
 
+| `link:{angular-eslint-rules}/inject-at-top.md[@angular-eslint/inject-at-top]`
+|
+|
+| Error
+
 | `link:{angular-eslint-rules}/no-async-lifecycle-method.md[@angular-eslint/no-async-lifecycle-method]`
 |
 |
 | Error
 
 | `link:{angular-eslint-rules}/no-attribute-decorator.md[@angular-eslint/no-attribute-decorator]`
-|
-|
-| Error
-
-| `link:{angular-eslint-rules}/no-conflicting-lifecycle.md[@angular-eslint/no-conflicting-lifecycle]`
 |
 |
 | Error
@@ -89,6 +89,11 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 | Error
 
 | `link:{angular-eslint-rules}/no-forward-ref.md[@angular-eslint/no-forward-ref]`
+|
+|
+| Error
+
+| `link:{angular-eslint-rules}/no-global-document.md[@angular-eslint/no-global-document]`
 |
 |
 | Error
@@ -169,9 +174,9 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 | Error
 
 | `link:{angular-eslint-rules}/prefer-on-push-component-change-detection.md[@angular-eslint/prefer-on-push-component-change-detection]`
-|
-|
-| Error
+| Yes
+| Yes
+| Warning
 
 | `link:{angular-eslint-rules}/prefer-output-emitter-ref.md[@angular-eslint/prefer-output-emitter-ref]`
 |
@@ -182,6 +187,11 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 |
 |
 | Error
+
+| `link:{angular-eslint-rules}/prefer-service-decorator.md[@angular-eslint/prefer-service-decorator]`
+|
+| Yes
+| Warning
 
 | `link:{angular-eslint-rules}/prefer-signal-model.md[@angular-eslint/prefer-signal-model]`
 |
@@ -195,6 +205,11 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 
 | `link:{angular-eslint-rules}/prefer-standalone.md[@angular-eslint/prefer-standalone]`
 | Yes
+| Yes
+| Warning
+
+| `link:{angular-eslint-rules}/reactive-context-must-read-signal.md[@angular-eslint/reactive-context-must-read-signal]`
+|
 |
 | Error
 
@@ -381,6 +396,11 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 |
 | Warning
 
+| `link:{angular-eslint-template-rules}/no-multi-token-class-key.md[@angular-eslint/template/no-multi-token-class-key]`
+|
+|
+| Error
+
 | `link:{angular-eslint-template-rules}/no-negated-async.md[@angular-eslint/template/no-negated-async]`
 | Yes
 |
@@ -388,6 +408,11 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 4+| Fails with `Cannot read property 'start' of undefined`
 
 | `link:{angular-eslint-template-rules}/no-non-null-assertion.md[@angular-eslint/template/no-non-null-assertion]`
+|
+|
+| Error
+
+| `link:{angular-eslint-template-rules}/no-outerhtml.md[@angular-eslint/template/no-outerhtml]`
 |
 |
 | Error
@@ -427,6 +452,11 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 |
 | Error
 
+| `link:{angular-eslint-template-rules}/prefer-let-for-async-pipe.md[@angular-eslint/template/prefer-let-for-async-pipe]`
+|
+|
+| Error
+
 | `link:{angular-eslint-template-rules}/prefer-ngsrc.md[@angular-eslint/template/prefer-ngsrc]`
 |
 |
@@ -442,10 +472,20 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 |
 | Warning
 
+| `link:{angular-eslint-template-rules}/prefer-style-binding.md[@angular-eslint/template/prefer-style-binding]`
+|
+| Yes
+| Warning
+
 | `link:{angular-eslint-template-rules}/prefer-template-literal.md[@angular-eslint/template/prefer-template-literal]`
 |
 |
 | Warning
+
+| `link:{angular-eslint-template-rules}/require-switch-default.md[@angular-eslint/template/require-switch-default]`
+|
+|
+| Error
 
 | `link:{angular-eslint-template-rules}/role-has-required-aria.md[@angular-eslint/template/role-has-required-aria]`
 |

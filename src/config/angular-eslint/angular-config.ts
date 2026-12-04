@@ -7,6 +7,7 @@ export function angularConfig(): Linter.Config {
     return {
         files: typescriptFiles,
         plugins: {
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- tsc requires it (TS2322)
             '@angular-eslint': angularEslintPlugin as unknown as ESLint.Plugin,
         },
         rules: {
@@ -32,15 +33,19 @@ export function angularConfig(): Linter.Config {
                 prefix: 'pf',
                 style: 'camelCase',
             }],
+            '@angular-eslint/inject-at-top': ['error', {
+                additionalInjectFunctions: [],
+            }],
             '@angular-eslint/no-async-lifecycle-method': 'error',
             '@angular-eslint/no-attribute-decorator': 'error',
-            // Deprecated since v21.0.0.
-            '@angular-eslint/no-conflicting-lifecycle': 'error',
             '@angular-eslint/no-developer-preview': 'error',
             '@angular-eslint/no-duplicates-in-metadata-arrays': 'error',
             '@angular-eslint/no-empty-lifecycle-method': 'error',
             '@angular-eslint/no-experimental': 'error',
             '@angular-eslint/no-forward-ref': 'error',
+            '@angular-eslint/no-global-document': ['error', {
+                checkServices: true,
+            }],
             '@angular-eslint/no-implicit-take-until-destroyed': 'error',
             '@angular-eslint/no-input-prefix': ['error', {
                 prefixes: ['can', 'is', 'on', 'should'],
@@ -62,12 +67,20 @@ export function angularConfig(): Linter.Config {
             }],
             '@angular-eslint/prefer-host-metadata-property': 'error',
             '@angular-eslint/prefer-inject': 'error',
-            '@angular-eslint/prefer-on-push-component-change-detection': 'error',
+            '@angular-eslint/prefer-on-push-component-change-detection': ['warn', {
+                allowExplicitOnPush: true,
+            }],
             '@angular-eslint/prefer-output-emitter-ref': 'error',
             '@angular-eslint/prefer-output-readonly': 'error',
+            '@angular-eslint/prefer-service-decorator': 'warn',
             '@angular-eslint/prefer-signal-model': 'error',
             '@angular-eslint/prefer-signals': 'warn',
-            '@angular-eslint/prefer-standalone': 'error',
+            '@angular-eslint/prefer-standalone': ['warn', {
+                allowExplicitStandalone: true,
+            }],
+            '@angular-eslint/reactive-context-must-read-signal': ['error', {
+                checkResources: false,
+            }],
             // TODO: Does not support outside directory paths (e.g. ../common.scss)
             '@angular-eslint/relative-url-prefix': 'error',
             '@angular-eslint/require-lifecycle-on-prototype': 'error',

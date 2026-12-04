@@ -65,9 +65,11 @@ export function angularTemplateConfig(): Linter.Config {
             }],
             '@angular-eslint/template/no-interpolation-in-attributes': 'warn',
             // TODO: Fails with "Cannot read property 'start' of undefined
+            '@angular-eslint/template/no-multi-token-class-key': 'error',
             '@angular-eslint/template/no-negated-async': 'off',
             '@angular-eslint/template/no-nested-tags': 'off',
             '@angular-eslint/template/no-non-null-assertion': 'error',
+            '@angular-eslint/template/no-outerhtml': 'error',
             '@angular-eslint/template/no-positive-tabindex': 'error', // == accessibility-tabindex-no-positive
             '@angular-eslint/template/prefer-at-else': 'warn',
             '@angular-eslint/template/prefer-at-empty': 'warn',
@@ -75,10 +77,15 @@ export function angularTemplateConfig(): Linter.Config {
             '@angular-eslint/template/prefer-class-binding': 'error',
             '@angular-eslint/template/prefer-contextual-for-variables': 'warn',
             '@angular-eslint/template/prefer-control-flow': 'error',
+            '@angular-eslint/template/prefer-let-for-async-pipe': 'error',
             '@angular-eslint/template/prefer-ngsrc': 'error',
             '@angular-eslint/template/prefer-self-closing-tags': 'warn',
             '@angular-eslint/template/prefer-static-string-properties': 'warn',
+            '@angular-eslint/template/prefer-style-binding': ['warn', {
+                bindUnits: false,
+            }],
             '@angular-eslint/template/prefer-template-literal': 'warn',
+            '@angular-eslint/template/require-switch-default': 'error',
             '@angular-eslint/template/role-has-required-aria': 'error',
             '@angular-eslint/template/table-scope': 'warn',
             '@angular-eslint/template/use-track-by-function': ['error', {
