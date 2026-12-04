@@ -67,10 +67,12 @@ export function angularTemplateConfig(): Linter.Config {
             // TODO: Fails with "Cannot read property 'start' of undefined
             '@angular-eslint/template/no-negated-async': 'off',
             '@angular-eslint/template/no-nested-tags': 'off',
+            '@angular-eslint/template/no-non-null-assertion': 'error',
             '@angular-eslint/template/no-positive-tabindex': 'error', // == accessibility-tabindex-no-positive
             '@angular-eslint/template/prefer-at-else': 'warn',
             '@angular-eslint/template/prefer-at-empty': 'warn',
             '@angular-eslint/template/prefer-built-in-pipes': 'error',
+            '@angular-eslint/template/prefer-class-binding': 'error',
             '@angular-eslint/template/prefer-contextual-for-variables': 'warn',
             '@angular-eslint/template/prefer-control-flow': 'error',
             '@angular-eslint/template/prefer-ngsrc': 'error',
@@ -98,11 +100,11 @@ function disabledBrokenRules(): Record<string, string> {
         // From @stylistic
         '@stylistic/indent': 'off',
         '@stylistic/lines-around-comment': 'off',
-        // From eslint-plugin-import
-        'import/namespace': 'off',
-        'import/no-unused-modules': 'off',
+        // From eslint-plugin-import-x
+        'import-x/namespace': 'off',
+        'import-x/no-unused-modules': 'off',
         // This rule is not broken, but causes a false-positive error.
-        'import/unambiguous': 'off',
+        'import-x/unambiguous': 'off',
         // From eslint-plugin-jsdoc
         'jsdoc/check-alignment': 'off',
         'jsdoc/check-property-names': 'off',
