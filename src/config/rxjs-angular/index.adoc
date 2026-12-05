@@ -1,26 +1,22 @@
 = `rxjs-angular-x`
 :eslint-rxjs-angular-x-rules: https://github.com/JasonWeinzierl/eslint-plugin-rxjs-angular-x/blob/main/docs/rules
 
-The `link:https://github.com/JasonWeinzierl/eslint-plugin-rxjs-angular-x/blob/main/docs/rules/[eslint-plugin-rxjs-angular-x]` plugin
+The `link:https://github.com/JasonWeinzierl/eslint-plugin-rxjs-angular-x[eslint-plugin-rxjs-angular-x]` plugin
 provides RxJS linting rules specific for the Angular applications.
 
-[cols="~,1,1,1"]
+[cols="~,1"]
 |===
-| Rule | Recommended | Fixable | Config
+| Rule | Config
 
-| `link:{eslint-rxjs-angular-x-rules}/prefer-async-pipe.md[rxjs-angular/prefer-async-pipe]`
-|
-|
+| `link:{eslint-rxjs-angular-x-rules}/prefer-async-pipe.md[rxjs-angular-x/prefer-async-pipe]`
 | Error
 
-| `link:{eslint-rxjs-angular-x-rules}/prefer-composition.md[rxjs-angular/prefer-composition]`
-|
-|
+| `link:{eslint-rxjs-angular-x-rules}/prefer-composition.md[rxjs-angular-x/prefer-composition]`
 | Off
+2+| `rxjs-angular-x/prefer-async-pipe` disallows `subscribe` calls in components.
 
-| `link:{eslint-rxjs-angular-x-rules}/prefer-takeuntil.md[rxjs-angular/prefer-takeuntil]`
-|
-|
+| `link:{eslint-rxjs-angular-x-rules}/prefer-takeuntil.md[rxjs-angular-x/prefer-takeuntil]`
 | Off
+2+| `rxjs-angular-x/prefer-async-pipe` disallows `subscribe` calls in components.
 
 |===

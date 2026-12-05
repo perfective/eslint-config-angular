@@ -12,7 +12,9 @@ export function rxjsAngularConfig(files: Glob[] = typescriptFiles): Linter.Confi
         },
         rules: {
             'rxjs-angular-x/prefer-async-pipe': 'error',
+            // Conflicts with rxjs-angular-x/prefer-async-pipe, which disallows subscribe() calls in components
             'rxjs-angular-x/prefer-composition': 'off',
+            // Conflicts with rxjs-angular-x/prefer-async-pipe, which disallows subscribe() calls in components
             'rxjs-angular-x/prefer-takeuntil': 'off',
         },
     };
