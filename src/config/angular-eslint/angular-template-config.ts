@@ -29,10 +29,15 @@ export function angularTemplateConfig(): Linter.Config {
                     'OUTPUT_BINDING',
                     'ATTRIBUTE_BINDING',
                 ],
+                customGroups: [],
             }],
             '@angular-eslint/template/banana-in-box': 'warn',
             '@angular-eslint/template/button-has-type': 'error',
-            '@angular-eslint/template/click-events-have-key-events': 'error',
+            '@angular-eslint/template/click-events-have-key-events': ['error', {
+                ignoreWithDirectives: [],
+                requireKeyCode: true,
+                allowedKeyCodes: [],
+            }],
             '@angular-eslint/template/conditional-complexity': ['error', {
             // Max complexity 2 allows *ngIf to have only two conditions.
             //  Passes: *ngIf="isPublished && hasAccess"
@@ -64,19 +69,31 @@ export function angularTemplateConfig(): Linter.Config {
                 allowBindToStyle: false,
             }],
             '@angular-eslint/template/no-interpolation-in-attributes': 'warn',
+            '@angular-eslint/template/no-multi-token-class-key': 'error',
             // TODO: Fails with "Cannot read property 'start' of undefined
             '@angular-eslint/template/no-negated-async': 'off',
             '@angular-eslint/template/no-nested-tags': 'off',
+            '@angular-eslint/template/no-non-null-assertion': 'error',
+            '@angular-eslint/template/no-outerhtml': 'error',
             '@angular-eslint/template/no-positive-tabindex': 'error', // == accessibility-tabindex-no-positive
             '@angular-eslint/template/prefer-at-else': 'warn',
             '@angular-eslint/template/prefer-at-empty': 'warn',
             '@angular-eslint/template/prefer-built-in-pipes': 'error',
+            '@angular-eslint/template/prefer-class-binding': 'error',
             '@angular-eslint/template/prefer-contextual-for-variables': 'warn',
             '@angular-eslint/template/prefer-control-flow': 'error',
+            '@angular-eslint/template/prefer-let-for-async-pipe': 'error',
             '@angular-eslint/template/prefer-ngsrc': 'error',
             '@angular-eslint/template/prefer-self-closing-tags': 'warn',
-            '@angular-eslint/template/prefer-static-string-properties': 'warn',
+            '@angular-eslint/template/prefer-static-string-properties': ['warn', {
+                ignore: [],
+            }],
+            // Conflicts with @angular-eslint/template/no-inline-styles, which also reports [style] bindings
+            '@angular-eslint/template/prefer-style-binding': ['off', {
+                bindUnits: true,
+            }],
             '@angular-eslint/template/prefer-template-literal': 'warn',
+            '@angular-eslint/template/require-switch-default': 'error',
             '@angular-eslint/template/role-has-required-aria': 'error',
             '@angular-eslint/template/table-scope': 'warn',
             '@angular-eslint/template/use-track-by-function': ['error', {
@@ -98,11 +115,11 @@ function disabledBrokenRules(): Record<string, string> {
         // From @stylistic
         '@stylistic/indent': 'off',
         '@stylistic/lines-around-comment': 'off',
-        // From eslint-plugin-import
-        'import/namespace': 'off',
-        'import/no-unused-modules': 'off',
+        // From eslint-plugin-import-x
+        'import-x/namespace': 'off',
+        'import-x/no-unused-modules': 'off',
         // This rule is not broken, but causes a false-positive error.
-        'import/unambiguous': 'off',
+        'import-x/unambiguous': 'off',
         // From eslint-plugin-jsdoc
         'jsdoc/check-alignment': 'off',
         'jsdoc/check-property-names': 'off',

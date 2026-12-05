@@ -33,6 +33,7 @@ export function perfectiveEslintAngularConfig(configs: Linter.Config[] = []): Li
                     names: {
                         '^(canActivate|canActivateChild|canDeactivate|canLoad|intercept|resolve|validate)$': false,
                     },
+                    objects: true,
                     parameters: true,
                     properties: true,
                     strict: false,

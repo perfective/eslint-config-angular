@@ -7,6 +7,7 @@ export function angularConfig(): Linter.Config {
     return {
         files: typescriptFiles,
         plugins: {
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- tsc requires it (TS2322)
             '@angular-eslint': angularEslintPlugin as unknown as ESLint.Plugin,
         },
         rules: {
@@ -21,6 +22,7 @@ export function angularConfig(): Linter.Config {
                 prefix: 'pf',
                 style: 'camelCase',
             }],
+            '@angular-eslint/computed-must-return': 'error',
             '@angular-eslint/consistent-component-styles': 'error',
             '@angular-eslint/contextual-decorator': 'error',
             '@angular-eslint/contextual-lifecycle': 'error',
@@ -31,15 +33,23 @@ export function angularConfig(): Linter.Config {
                 prefix: 'pf',
                 style: 'camelCase',
             }],
+            // Conflicts with @typescript-eslint/member-ordering, which puts public fields before private ones
+            '@angular-eslint/inject-at-top': ['off', {
+                additionalInjectFunctions: [],
+            }],
             '@angular-eslint/no-async-lifecycle-method': 'error',
             '@angular-eslint/no-attribute-decorator': 'error',
-            // Deprecated since v21.0.0.
-            '@angular-eslint/no-conflicting-lifecycle': 'error',
             '@angular-eslint/no-developer-preview': 'error',
             '@angular-eslint/no-duplicates-in-metadata-arrays': 'error',
             '@angular-eslint/no-empty-lifecycle-method': 'error',
-            '@angular-eslint/no-experimental': 'error',
+            '@angular-eslint/no-experimental': ['error', {
+                ignorePackages: [],
+            }],
             '@angular-eslint/no-forward-ref': 'error',
+            '@angular-eslint/no-global-document': ['error', {
+                checkServices: true,
+            }],
+            '@angular-eslint/no-implicit-take-until-destroyed': 'error',
             '@angular-eslint/no-input-prefix': ['error', {
                 prefixes: ['can', 'is', 'on', 'should'],
             }],
@@ -60,12 +70,29 @@ export function angularConfig(): Linter.Config {
             }],
             '@angular-eslint/prefer-host-metadata-property': 'error',
             '@angular-eslint/prefer-inject': 'error',
-            '@angular-eslint/prefer-on-push-component-change-detection': 'error',
+            // TODO: With allowExplicitOnPush: false, the fixer removes an import that is still in use,
+            //  and an explicit OnPush that overrides a spread.
+            //  With allowExplicitOnPush: true, the "Remove `changeDetection`" suggestion also removes
+            //  the ChangeDetectionStrategy import that is still in use: remove the property manually.
+            '@angular-eslint/prefer-on-push-component-change-detection': ['error', {
+                allowExplicitOnPush: true,
+            }],
             '@angular-eslint/prefer-output-emitter-ref': 'error',
             '@angular-eslint/prefer-output-readonly': 'error',
-            '@angular-eslint/prefer-signal-model': 'error',
+            // TODO: The fixer drops spread properties (e.g. `...provider` with `useFactory`) of @Injectable()
+            '@angular-eslint/prefer-service-decorator': 'off',
+            '@angular-eslint/prefer-signal-model': ['error', {
+                useTypeChecking: false,
+            }],
             '@angular-eslint/prefer-signals': 'warn',
-            '@angular-eslint/prefer-standalone': 'error',
+            // TODO: With allowExplicitStandalone: false, the fixer removes `standalone: true` that overrides a spread
+            '@angular-eslint/prefer-standalone': ['error', {
+                allowExplicitStandalone: true,
+            }],
+            // TODO: checkResources matches any function named resource() or rxResource(), not only the Angular API
+            '@angular-eslint/reactive-context-must-read-signal': ['error', {
+                checkResources: true,
+            }],
             // TODO: Does not support outside directory paths (e.g. ../common.scss)
             '@angular-eslint/relative-url-prefix': 'error',
             '@angular-eslint/require-lifecycle-on-prototype': 'error',
@@ -75,7 +102,9 @@ export function angularConfig(): Linter.Config {
                 requireDescription: false,
                 requireMeaning: false,
             }],
-            '@angular-eslint/sort-keys-in-type-decorator': ['warn', {
+            // TODO: The fixer drops spread elements (e.g. `...provider` with `useFactory`),
+            //  and allowUnconfiguredProperties: false reports quoted keys as "undefined"
+            '@angular-eslint/sort-keys-in-type-decorator': ['off', {
                 /* eslint-disable @typescript-eslint/naming-convention -- existing properties */
                 Component: [
                     'selector',
@@ -115,14 +144,18 @@ export function angularConfig(): Linter.Config {
                     'queries',
                     'jit',
                 ],
+                Injectable: ['providedIn', 'useClass', 'useExisting', 'useFactory', 'useValue', 'deps'],
                 NgModule: ['id', 'imports', 'declarations', 'providers', 'exports', 'bootstrap', 'schemas', 'jit'],
                 Pipe: ['name', 'standalone', 'pure'],
+                allowUnconfiguredProperties: false,
                 /* eslint-enable @typescript-eslint/naming-convention */
             }],
             '@angular-eslint/sort-lifecycle-methods': 'error',
             '@angular-eslint/use-component-selector': 'error',
             '@angular-eslint/use-component-view-encapsulation': 'error',
-            '@angular-eslint/use-injectable-provided-in': 'error',
+            '@angular-eslint/use-injectable-provided-in': ['error', {
+                allowProvidedInNull: false,
+            }],
             '@angular-eslint/use-lifecycle-interface': 'warn',
             '@angular-eslint/use-pipe-transform-interface': 'warn',
         },

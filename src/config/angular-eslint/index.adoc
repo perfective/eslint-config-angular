@@ -23,6 +23,11 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 |
 | Error
 
+| `link:{angular-eslint-rules}/computed-must-return.md[@angular-eslint/computed-must-return]`
+|
+|
+| Error
+
 | `link:{angular-eslint-rules}/consistent-component-styles.md[@angular-eslint/consistent-component-styles]`
 |
 |
@@ -48,17 +53,18 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 |
 | Error
 
+| `link:{angular-eslint-rules}/inject-at-top.md[@angular-eslint/inject-at-top]`
+|
+|
+| Off
+4+| Conflicts with `@typescript-eslint/member-ordering`, which puts public fields before private ones
+
 | `link:{angular-eslint-rules}/no-async-lifecycle-method.md[@angular-eslint/no-async-lifecycle-method]`
 |
 |
 | Error
 
 | `link:{angular-eslint-rules}/no-attribute-decorator.md[@angular-eslint/no-attribute-decorator]`
-|
-|
-| Error
-
-| `link:{angular-eslint-rules}/no-conflicting-lifecycle.md[@angular-eslint/no-conflicting-lifecycle]`
 |
 |
 | Error
@@ -84,6 +90,16 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 | Error
 
 | `link:{angular-eslint-rules}/no-forward-ref.md[@angular-eslint/no-forward-ref]`
+|
+|
+| Error
+
+| `link:{angular-eslint-rules}/no-global-document.md[@angular-eslint/no-global-document]`
+|
+|
+| Error
+
+| `link:{angular-eslint-rules}/no-implicit-take-until-destroyed.md[@angular-eslint/no-implicit-take-until-destroyed]`
 |
 |
 | Error
@@ -159,9 +175,11 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 | Error
 
 | `link:{angular-eslint-rules}/prefer-on-push-component-change-detection.md[@angular-eslint/prefer-on-push-component-change-detection]`
-|
-|
+| Yes
+| Yes
 | Error
+4+| The "Remove `changeDetection`" suggestion also removes the `ChangeDetectionStrategy` import when the file still uses it.
+Remove the property manually in that case.
 
 | `link:{angular-eslint-rules}/prefer-output-emitter-ref.md[@angular-eslint/prefer-output-emitter-ref]`
 |
@@ -172,6 +190,12 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 |
 |
 | Error
+
+| `link:{angular-eslint-rules}/prefer-service-decorator.md[@angular-eslint/prefer-service-decorator]`
+|
+| Yes
+| Off
+4+| The fixer drops spread properties of `@Injectable()` (for example, `...provider` with `useFactory`)
 
 | `link:{angular-eslint-rules}/prefer-signal-model.md[@angular-eslint/prefer-signal-model]`
 |
@@ -185,6 +209,11 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 
 | `link:{angular-eslint-rules}/prefer-standalone.md[@angular-eslint/prefer-standalone]`
 | Yes
+| Yes
+| Error
+
+| `link:{angular-eslint-rules}/reactive-context-must-read-signal.md[@angular-eslint/reactive-context-must-read-signal]`
+|
 |
 | Error
 
@@ -210,8 +239,9 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 
 | `link:{angular-eslint-rules}/sort-keys-in-type-decorator.md[@angular-eslint/sort-keys-in-type-decorator]`
 |
-|
-| Warning
+| Yes
+| Off
+4+| The fixer drops spread elements of the decorator metadata (for example, `...provider` with `useFactory`)
 
 | `link:{angular-eslint-rules}/sort-lifecycle-methods.md[@angular-eslint/sort-lifecycle-methods]`
 |
@@ -371,11 +401,26 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 |
 | Warning
 
+| `link:{angular-eslint-template-rules}/no-multi-token-class-key.md[@angular-eslint/template/no-multi-token-class-key]`
+|
+|
+| Error
+
 | `link:{angular-eslint-template-rules}/no-negated-async.md[@angular-eslint/template/no-negated-async]`
 | Yes
 |
 | Off
 4+| Fails with `Cannot read property 'start' of undefined`
+
+| `link:{angular-eslint-template-rules}/no-non-null-assertion.md[@angular-eslint/template/no-non-null-assertion]`
+|
+|
+| Error
+
+| `link:{angular-eslint-template-rules}/no-outerhtml.md[@angular-eslint/template/no-outerhtml]`
+|
+|
+| Error
 
 | `link:{angular-eslint-template-rules}/no-positive-tabindex.md[@angular-eslint/template/no-positive-tabindex]`
 |
@@ -402,7 +447,17 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 |
 | Error
 
+| `link:{angular-eslint-template-rules}/prefer-class-binding.md[@angular-eslint/template/prefer-class-binding]`
+|
+|
+| Error
+
 | `link:{angular-eslint-template-rules}/prefer-control-flow.md[@angular-eslint/template/prefer-control-flow]`
+|
+|
+| Error
+
+| `link:{angular-eslint-template-rules}/prefer-let-for-async-pipe.md[@angular-eslint/template/prefer-let-for-async-pipe]`
 |
 |
 | Error
@@ -422,10 +477,21 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 |
 | Warning
 
+| `link:{angular-eslint-template-rules}/prefer-style-binding.md[@angular-eslint/template/prefer-style-binding]`
+|
+| Yes
+| Off
+4+| Conflicts with `@angular-eslint/template/no-inline-styles`, which also reports `[style]` bindings
+
 | `link:{angular-eslint-template-rules}/prefer-template-literal.md[@angular-eslint/template/prefer-template-literal]`
 |
 |
 | Warning
+
+| `link:{angular-eslint-template-rules}/require-switch-default.md[@angular-eslint/template/require-switch-default]`
+|
+|
+| Error
 
 | `link:{angular-eslint-template-rules}/role-has-required-aria.md[@angular-eslint/template/role-has-required-aria]`
 |
