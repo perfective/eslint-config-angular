@@ -33,7 +33,8 @@ export function angularConfig(): Linter.Config {
                 prefix: 'pf',
                 style: 'camelCase',
             }],
-            '@angular-eslint/inject-at-top': ['error', {
+            // Conflicts with @typescript-eslint/member-ordering, which puts public fields before private ones
+            '@angular-eslint/inject-at-top': ['off', {
                 additionalInjectFunctions: [],
             }],
             '@angular-eslint/no-async-lifecycle-method': 'error',
@@ -41,7 +42,9 @@ export function angularConfig(): Linter.Config {
             '@angular-eslint/no-developer-preview': 'error',
             '@angular-eslint/no-duplicates-in-metadata-arrays': 'error',
             '@angular-eslint/no-empty-lifecycle-method': 'error',
-            '@angular-eslint/no-experimental': 'error',
+            '@angular-eslint/no-experimental': ['error', {
+                ignorePackages: [],
+            }],
             '@angular-eslint/no-forward-ref': 'error',
             '@angular-eslint/no-global-document': ['error', {
                 checkServices: true,
@@ -67,15 +70,20 @@ export function angularConfig(): Linter.Config {
             }],
             '@angular-eslint/prefer-host-metadata-property': 'error',
             '@angular-eslint/prefer-inject': 'error',
-            '@angular-eslint/prefer-on-push-component-change-detection': ['warn', {
+            // The fixer only removes an explicit OnPush, which allowExplicitOnPush allows
+            '@angular-eslint/prefer-on-push-component-change-detection': ['error', {
                 allowExplicitOnPush: true,
             }],
             '@angular-eslint/prefer-output-emitter-ref': 'error',
             '@angular-eslint/prefer-output-readonly': 'error',
-            '@angular-eslint/prefer-service-decorator': 'warn',
-            '@angular-eslint/prefer-signal-model': 'error',
+            // TODO: The fixer drops spread properties (e.g. `...provider` with `useFactory`) of @Injectable()
+            '@angular-eslint/prefer-service-decorator': 'off',
+            '@angular-eslint/prefer-signal-model': ['error', {
+                useTypeChecking: false,
+            }],
             '@angular-eslint/prefer-signals': 'warn',
-            '@angular-eslint/prefer-standalone': ['warn', {
+            // The fixer only removes an explicit `standalone: true`, which allowExplicitStandalone allows
+            '@angular-eslint/prefer-standalone': ['error', {
                 allowExplicitStandalone: true,
             }],
             '@angular-eslint/reactive-context-must-read-signal': ['error', {
@@ -130,14 +138,18 @@ export function angularConfig(): Linter.Config {
                     'queries',
                     'jit',
                 ],
+                Injectable: ['providedIn', 'useClass', 'useExisting', 'useFactory', 'useValue', 'deps'],
                 NgModule: ['id', 'imports', 'declarations', 'providers', 'exports', 'bootstrap', 'schemas', 'jit'],
                 Pipe: ['name', 'standalone', 'pure'],
+                allowUnconfiguredProperties: true,
                 /* eslint-enable @typescript-eslint/naming-convention */
             }],
             '@angular-eslint/sort-lifecycle-methods': 'error',
             '@angular-eslint/use-component-selector': 'error',
             '@angular-eslint/use-component-view-encapsulation': 'error',
-            '@angular-eslint/use-injectable-provided-in': 'error',
+            '@angular-eslint/use-injectable-provided-in': ['error', {
+                allowProvidedInNull: false,
+            }],
             '@angular-eslint/use-lifecycle-interface': 'warn',
             '@angular-eslint/use-pipe-transform-interface': 'warn',
         },

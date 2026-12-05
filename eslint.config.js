@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 
-import { configurationFiles, jestFiles, typescriptFiles } from '@perfective/eslint-config';
+import { configurationFiles, ecmaFiles, jestFiles, typescriptFiles } from '@perfective/eslint-config';
 import { cypressConfig } from '@perfective/eslint-config/cypress';
 import { importNoExtraneousDependencies } from '@perfective/eslint-config/import';
 import { jestConfig, jestTypescriptConfig } from '@perfective/eslint-config/jest';
@@ -36,6 +36,7 @@ const eslintConfig = perfectiveEslintAngularConfig([
         },
     },
     {
+        files: ecmaFiles,
         rules: {
             'import-x/no-extraneous-dependencies': ['error', importNoExtraneousDependencies({
                 devDependencies: [...jestFiles, ...configurationFiles],

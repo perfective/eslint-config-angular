@@ -29,10 +29,15 @@ export function angularTemplateConfig(): Linter.Config {
                     'OUTPUT_BINDING',
                     'ATTRIBUTE_BINDING',
                 ],
+                customGroups: [],
             }],
             '@angular-eslint/template/banana-in-box': 'warn',
             '@angular-eslint/template/button-has-type': 'error',
-            '@angular-eslint/template/click-events-have-key-events': 'error',
+            '@angular-eslint/template/click-events-have-key-events': ['error', {
+                ignoreWithDirectives: [],
+                requireKeyCode: false,
+                allowedKeyCodes: [],
+            }],
             '@angular-eslint/template/conditional-complexity': ['error', {
             // Max complexity 2 allows *ngIf to have only two conditions.
             //  Passes: *ngIf="isPublished && hasAccess"
@@ -64,8 +69,8 @@ export function angularTemplateConfig(): Linter.Config {
                 allowBindToStyle: false,
             }],
             '@angular-eslint/template/no-interpolation-in-attributes': 'warn',
-            // TODO: Fails with "Cannot read property 'start' of undefined
             '@angular-eslint/template/no-multi-token-class-key': 'error',
+            // TODO: Fails with "Cannot read property 'start' of undefined
             '@angular-eslint/template/no-negated-async': 'off',
             '@angular-eslint/template/no-nested-tags': 'off',
             '@angular-eslint/template/no-non-null-assertion': 'error',
@@ -80,8 +85,11 @@ export function angularTemplateConfig(): Linter.Config {
             '@angular-eslint/template/prefer-let-for-async-pipe': 'error',
             '@angular-eslint/template/prefer-ngsrc': 'error',
             '@angular-eslint/template/prefer-self-closing-tags': 'warn',
-            '@angular-eslint/template/prefer-static-string-properties': 'warn',
-            '@angular-eslint/template/prefer-style-binding': ['warn', {
+            '@angular-eslint/template/prefer-static-string-properties': ['warn', {
+                ignore: [],
+            }],
+            // Conflicts with @angular-eslint/template/no-inline-styles, which also reports [style] bindings
+            '@angular-eslint/template/prefer-style-binding': ['off', {
                 bindUnits: false,
             }],
             '@angular-eslint/template/prefer-template-literal': 'warn',

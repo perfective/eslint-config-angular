@@ -56,7 +56,8 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 | `link:{angular-eslint-rules}/inject-at-top.md[@angular-eslint/inject-at-top]`
 |
 |
-| Error
+| Off
+4+| Conflicts with `@typescript-eslint/member-ordering`, which puts public fields before private ones
 
 | `link:{angular-eslint-rules}/no-async-lifecycle-method.md[@angular-eslint/no-async-lifecycle-method]`
 |
@@ -176,7 +177,7 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 | `link:{angular-eslint-rules}/prefer-on-push-component-change-detection.md[@angular-eslint/prefer-on-push-component-change-detection]`
 | Yes
 | Yes
-| Warning
+| Error
 
 | `link:{angular-eslint-rules}/prefer-output-emitter-ref.md[@angular-eslint/prefer-output-emitter-ref]`
 |
@@ -191,7 +192,8 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 | `link:{angular-eslint-rules}/prefer-service-decorator.md[@angular-eslint/prefer-service-decorator]`
 |
 | Yes
-| Warning
+| Off
+4+| The fixer drops spread properties of `@Injectable()` (for example, `...provider` with `useFactory`)
 
 | `link:{angular-eslint-rules}/prefer-signal-model.md[@angular-eslint/prefer-signal-model]`
 |
@@ -206,7 +208,7 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 | `link:{angular-eslint-rules}/prefer-standalone.md[@angular-eslint/prefer-standalone]`
 | Yes
 | Yes
-| Warning
+| Error
 
 | `link:{angular-eslint-rules}/reactive-context-must-read-signal.md[@angular-eslint/reactive-context-must-read-signal]`
 |
@@ -475,7 +477,8 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 | `link:{angular-eslint-template-rules}/prefer-style-binding.md[@angular-eslint/template/prefer-style-binding]`
 |
 | Yes
-| Warning
+| Off
+4+| Conflicts with `@angular-eslint/template/no-inline-styles`, which also reports `[style]` bindings
 
 | `link:{angular-eslint-template-rules}/prefer-template-literal.md[@angular-eslint/template/prefer-template-literal]`
 |
