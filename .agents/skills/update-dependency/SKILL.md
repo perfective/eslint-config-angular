@@ -116,7 +116,8 @@ For a `@perfective/eslint-config` update, also check:
 Use `references/decisions.md` and the precedent in `git log -- src/config/<plugin>`.
 
 - Edit the `*-config.ts` file, keeping rules in alphabetical order with explicit options.
-- Update the `index.adoc` table in the same commit (`Rule | Recommended | Fixable | Config` rows):
+- Update the `index.adoc` table in the same commit (`Rule | Config` rows),
+  including the notes after the rule link (preset, `[deprecated]`, `[fixable]` or `[partially fixable]`):
   `src/config/angular-eslint/index.adoc`, `src/config/rxjs-angular/index.adoc`,
   or `src/config/index.adoc` (overrides of `@perfective/eslint-config`).
 - Check coherence with `@perfective/eslint-config`: overlapping rules and the inline override block.

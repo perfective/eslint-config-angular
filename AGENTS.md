@@ -425,7 +425,7 @@ The maintainer must examine each of these changes.
 - A disabled rule (`'off'`) has a reason.
   Rules that are broken upstream are `'off'` with a `// TODO:` comment describing the failure
   (for example `// TODO: Fails with "Cannot read property 'start' of undefined`),
-  and the docs table repeats it in a `4+|` note row.
+  and the docs table repeats it in a `2+|` note row.
   Rules with known limitations keep their severity and get a `// TODO:` comment.
 - **Deprecated rules keep their configuration until the plugin removes them**,
   so consumers are not broken and have time to migrate.
@@ -454,12 +454,23 @@ The maintainer must examine each of these changes.
   `main` on GitHub must stay consistent with the latest published package,
   so README changes belong only in the **Publish** commit
   (together with the version bump, `CHANGELOG.adoc`, and `MIGRATION_GUIDE.adoc`).
-- Rule docs are AsciiDoc tables (`Rule | Recommended | Fixable | Config`)
+- Rule docs are two-column AsciiDoc tables (`Rule | Config`)
   in `src/config/angular-eslint/index.adoc` (TypeScript and template rules),
   `src/config/rxjs-angular/index.adoc`,
   and `src/config/index.adoc` (overrides of `@perfective/eslint-config`).
   `src/index.adoc` includes them, and gulp/asciidoctor renders them into `dist/docs.html`.
   They are part of the config change and are updated in the same commit as the rules.
+  The format is the same as in `@perfective/eslint-config`.
+    - The Rule cell is the rule link, followed by notes in square brackets:
+      the plugin preset that enables the rule
+      (`[recommended]`, or `[accessibility]` for the `templateAccessibility` preset of `angular-eslint`;
+      none for a deprecated rule),
+      then `[deprecated]`, and `[fixable]` or `[partially fixable]`
+      (for example, `` `link:...[rule]` [recommended] [fixable] ``).
+      Take the notes from the plugin presets and the rule metadata (`meta.deprecated`, `meta.fixable`).
+      `[partially fixable]` is the maintainer's judgment for a fix that covers only some cases.
+    - The Config cell is the severity (`Error`, `Warning`, or `Off`).
+      An optional `2+|` row after it has a comment (for example, the reason for `Off`, or the replacement).
 - `AGENTS.md`: development process; update it with the work that changes it.
   It is not copied into `dist/`.
 

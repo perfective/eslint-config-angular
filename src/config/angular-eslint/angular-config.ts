@@ -22,7 +22,7 @@ export function angularConfig(): Linter.Config {
                 style: 'camelCase',
             }],
             '@angular-eslint/computed-must-return': 'error',
-            '@angular-eslint/consistent-component-styles': 'error',
+            '@angular-eslint/consistent-component-styles': 'warn',
             '@angular-eslint/contextual-decorator': 'error',
             '@angular-eslint/contextual-lifecycle': 'error',
             '@angular-eslint/directive-class-suffix': 'error',
@@ -80,6 +80,7 @@ export function angularConfig(): Linter.Config {
             '@angular-eslint/prefer-output-readonly': 'error',
             // TODO: The fixer drops spread properties (e.g. `...provider` with `useFactory`) of @Injectable()
             '@angular-eslint/prefer-service-decorator': 'off',
+            // TODO: When the input has an alias, the fixer renames the output to the alias with the "Change" suffix
             '@angular-eslint/prefer-signal-model': ['error', {
                 useTypeChecking: false,
             }],

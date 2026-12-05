@@ -20,7 +20,7 @@ Each `@angular-eslint` update enables every new rule
 - Disable a new rule (`'off'` with a comment explaining why) when:
     - it duplicates or conflicts with a rule of `@perfective/eslint-config` or another enabled rule;
     - it is broken upstream: `'off'` with a `// TODO:` comment that describes the failure,
-      and a `4+|` note row in the `index.adoc` table.
+      and a `2+|` note row in the `index.adoc` table.
 - A rule that only has a known limitation keeps its severity and gets a `// TODO:` comment.
 - A rule that was turned off because it was broken is turned on again when the plugin fixes it
   (history: "Re-enable `@angular-eslint/require-localize-metadata` as an error" in `5ee4ae9`).
@@ -45,6 +45,8 @@ so consumers are not broken and have time to migrate.
 - Add a comment above the rule: `// Deprecated since vX.Y.Z. Use <replacement>.`
   Without a replacement, the comment is `// Deprecated since vX.Y.Z.`
   (history: `@angular-eslint/no-conflicting-lifecycle` in `2c32b9f`).
+- Mark the `index.adoc` row with the `[deprecated]` note instead of the preset,
+  and add a `2+|` comment row with the replacement (`Use <replacement> instead.`), when there is one.
 - Take the version and the replacement from the plugin's release notes or its README table of deprecated rules.
 - When the plugin names a replacement, enable it like any new rule.
 - List the deprecation in the commit body
