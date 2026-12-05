@@ -50,7 +50,7 @@
         "@asciidoctor/gulp-asciidoctor": "^2.2.5",
         "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
         "@jest/globals": "^30.2.0",
-        "@perfective/build": "~0.22.0",
+        "@perfective/build": "~0.23.1",
         "@stylistic/eslint-plugin": "6.0.1",
         "@types/jest": "^30.0.0",
         "eslint": "10.16.0",
