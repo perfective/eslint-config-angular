@@ -178,6 +178,8 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 | Yes
 | Yes
 | Error
+4+| The "Remove `changeDetection`" suggestion also removes the `ChangeDetectionStrategy` import when the file still uses it.
+Remove the property manually in that case.
 
 | `link:{angular-eslint-rules}/prefer-output-emitter-ref.md[@angular-eslint/prefer-output-emitter-ref]`
 |

@@ -71,7 +71,9 @@ export function angularConfig(): Linter.Config {
             '@angular-eslint/prefer-host-metadata-property': 'error',
             '@angular-eslint/prefer-inject': 'error',
             // TODO: With allowExplicitOnPush: false, the fixer removes an import that is still in use,
-            //  and an explicit OnPush that overrides a spread
+            //  and an explicit OnPush that overrides a spread.
+            //  With allowExplicitOnPush: true, the "Remove `changeDetection`" suggestion also removes
+            //  the ChangeDetectionStrategy import that is still in use: remove the property manually.
             '@angular-eslint/prefer-on-push-component-change-detection': ['error', {
                 allowExplicitOnPush: true,
             }],
