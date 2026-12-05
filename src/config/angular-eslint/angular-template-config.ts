@@ -35,7 +35,7 @@ export function angularTemplateConfig(): Linter.Config {
             '@angular-eslint/template/button-has-type': 'error',
             '@angular-eslint/template/click-events-have-key-events': ['error', {
                 ignoreWithDirectives: [],
-                requireKeyCode: false,
+                requireKeyCode: true,
                 allowedKeyCodes: [],
             }],
             '@angular-eslint/template/conditional-complexity': ['error', {
@@ -90,7 +90,7 @@ export function angularTemplateConfig(): Linter.Config {
             }],
             // Conflicts with @angular-eslint/template/no-inline-styles, which also reports [style] bindings
             '@angular-eslint/template/prefer-style-binding': ['off', {
-                bindUnits: false,
+                bindUnits: true,
             }],
             '@angular-eslint/template/prefer-template-literal': 'warn',
             '@angular-eslint/template/require-switch-default': 'error',

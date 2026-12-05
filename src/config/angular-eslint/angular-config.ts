@@ -70,9 +70,8 @@ export function angularConfig(): Linter.Config {
             }],
             '@angular-eslint/prefer-host-metadata-property': 'error',
             '@angular-eslint/prefer-inject': 'error',
-            // The fixer only removes an explicit OnPush, which allowExplicitOnPush allows
-            '@angular-eslint/prefer-on-push-component-change-detection': ['error', {
-                allowExplicitOnPush: true,
+            '@angular-eslint/prefer-on-push-component-change-detection': ['warn', {
+                allowExplicitOnPush: false,
             }],
             '@angular-eslint/prefer-output-emitter-ref': 'error',
             '@angular-eslint/prefer-output-readonly': 'error',
@@ -82,12 +81,11 @@ export function angularConfig(): Linter.Config {
                 useTypeChecking: false,
             }],
             '@angular-eslint/prefer-signals': 'warn',
-            // The fixer only removes an explicit `standalone: true`, which allowExplicitStandalone allows
-            '@angular-eslint/prefer-standalone': ['error', {
-                allowExplicitStandalone: true,
+            '@angular-eslint/prefer-standalone': ['warn', {
+                allowExplicitStandalone: false,
             }],
             '@angular-eslint/reactive-context-must-read-signal': ['error', {
-                checkResources: false,
+                checkResources: true,
             }],
             // TODO: Does not support outside directory paths (e.g. ../common.scss)
             '@angular-eslint/relative-url-prefix': 'error',
@@ -141,7 +139,7 @@ export function angularConfig(): Linter.Config {
                 Injectable: ['providedIn', 'useClass', 'useExisting', 'useFactory', 'useValue', 'deps'],
                 NgModule: ['id', 'imports', 'declarations', 'providers', 'exports', 'bootstrap', 'schemas', 'jit'],
                 Pipe: ['name', 'standalone', 'pure'],
-                allowUnconfiguredProperties: true,
+                allowUnconfiguredProperties: false,
                 /* eslint-enable @typescript-eslint/naming-convention */
             }],
             '@angular-eslint/sort-lifecycle-methods': 'error',

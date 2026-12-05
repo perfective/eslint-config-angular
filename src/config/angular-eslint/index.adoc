@@ -177,7 +177,7 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 | `link:{angular-eslint-rules}/prefer-on-push-component-change-detection.md[@angular-eslint/prefer-on-push-component-change-detection]`
 | Yes
 | Yes
-| Error
+| Warning
 
 | `link:{angular-eslint-rules}/prefer-output-emitter-ref.md[@angular-eslint/prefer-output-emitter-ref]`
 |
@@ -208,7 +208,7 @@ The `link:https://github.com/angular-eslint/angular-eslint[@angular-eslint]` plu
 | `link:{angular-eslint-rules}/prefer-standalone.md[@angular-eslint/prefer-standalone]`
 | Yes
 | Yes
-| Error
+| Warning
 
 | `link:{angular-eslint-rules}/reactive-context-must-read-signal.md[@angular-eslint/reactive-context-must-read-signal]`
 |
