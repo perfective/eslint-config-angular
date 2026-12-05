@@ -7,7 +7,6 @@ export function angularConfig(): Linter.Config {
     return {
         files: typescriptFiles,
         plugins: {
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- tsc requires it (TS2322)
             '@angular-eslint': angularEslintPlugin as unknown as ESLint.Plugin,
         },
         rules: {
