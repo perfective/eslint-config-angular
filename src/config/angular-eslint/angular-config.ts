@@ -70,8 +70,10 @@ export function angularConfig(): Linter.Config {
             }],
             '@angular-eslint/prefer-host-metadata-property': 'error',
             '@angular-eslint/prefer-inject': 'error',
-            '@angular-eslint/prefer-on-push-component-change-detection': ['warn', {
-                allowExplicitOnPush: false,
+            // TODO: With allowExplicitOnPush: false, the fixer removes an import that is still in use,
+            //  and an explicit OnPush that overrides a spread
+            '@angular-eslint/prefer-on-push-component-change-detection': ['error', {
+                allowExplicitOnPush: true,
             }],
             '@angular-eslint/prefer-output-emitter-ref': 'error',
             '@angular-eslint/prefer-output-readonly': 'error',
@@ -81,9 +83,11 @@ export function angularConfig(): Linter.Config {
                 useTypeChecking: false,
             }],
             '@angular-eslint/prefer-signals': 'warn',
-            '@angular-eslint/prefer-standalone': ['warn', {
-                allowExplicitStandalone: false,
+            // TODO: With allowExplicitStandalone: false, the fixer removes `standalone: true` that overrides a spread
+            '@angular-eslint/prefer-standalone': ['error', {
+                allowExplicitStandalone: true,
             }],
+            // TODO: checkResources matches any function named resource() or rxResource(), not only the Angular API
             '@angular-eslint/reactive-context-must-read-signal': ['error', {
                 checkResources: true,
             }],
@@ -96,7 +100,9 @@ export function angularConfig(): Linter.Config {
                 requireDescription: false,
                 requireMeaning: false,
             }],
-            '@angular-eslint/sort-keys-in-type-decorator': ['warn', {
+            // TODO: The fixer drops spread elements (e.g. `...provider` with `useFactory`),
+            //  and allowUnconfiguredProperties: false reports quoted keys as "undefined"
+            '@angular-eslint/sort-keys-in-type-decorator': ['off', {
                 /* eslint-disable @typescript-eslint/naming-convention -- existing properties */
                 Component: [
                     'selector',
