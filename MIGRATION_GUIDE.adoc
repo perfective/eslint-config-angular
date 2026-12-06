@@ -1,4 +1,5 @@
 = Migration Guide
+:eslint-angular-template-rules: https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules
 
 Migration between minor versions follows the same steps:
 
@@ -7,7 +8,7 @@ Migration between minor versions follows the same steps:
 . Gradually enable the new rules:
 ** remove one or more rules from the list;
 ** fix errors or check auto-fixes of warnings;
-** check for the regressions.
+** check for regressions.
 
 
 == From `v0.26.0` to `v0.27.0`
@@ -90,7 +91,7 @@ export default perfectiveEslintAngularConfig([
 
 * *Migrate to ESLint v9 with flat configs*:
 +
-** Rename `eslint.config.js` into `eslint.config.js`.
+** Rename `.eslintrc.js` into `eslint.config.js`.
 +
 If your project does not use ESM by default,
 rename `eslint.config.js` into `eslint.config.mjs`.
@@ -142,7 +143,7 @@ _If explicitly configured in `package.json`_
 *** `eslint-plugin-eslint-comments`
 (replaced by `@eslint-community/eslint-plugin-eslint-comments`)
 *** `eslint-plugin-rxjs`
-(replaced by `eslint-plugin-rxjsr-x`)
+(replaced by `eslint-plugin-rxjs-x`)
 *** `eslint-plugin-rxjs-angular`
 (replaced by `eslint-plugin-rxjs-angular-x`)
 *** `eslint-plugin-sonarjs`
@@ -273,7 +274,7 @@ export default perfectiveEslintAngularConfig([
 ** `jest-formatting/padding-around-expect-groups` (use `jest/padding-around-expect-groups`)
 ** `jest-formatting/padding-around-test-blocks` (use `jest/padding-around-test-blocks`)
 +
-* Disable and gradually enable new rules in the `eslint.config.js`.
+* Disable and gradually enable new rules in the `.eslintrc.js`.
 +
 [source,js]
 ----
@@ -313,7 +314,7 @@ module.exports = {
 
 == From `v0.22.0` to `v0.22.1`
 
-* Disable and gradually enable new rules in the `eslint.config.js`.
+* Disable and gradually enable new rules in the `.eslintrc.js`.
 +
 [source,js]
 ----
@@ -338,7 +339,7 @@ module.exports = {
 
 * Remove `eslint-plugin-node` from `devDependencies`, if present.
 +
-* Disable and gradually enable new rules in the `eslint.config.js`.
+* Disable and gradually enable new rules in the `.eslintrc.js`.
 +
 [source,js]
 ----
@@ -384,11 +385,11 @@ module.exports = {
 ** Replace `@typescript-eslint/no-throw-literal` with `@typescript-eslint/only-throw-error`.
 ** Replace `@typescript-eslint/no-useless-template-literals`
 with `@typescript-eslint/no-unnecessary-template-expression`.
-** Disabled deprecated `@typescript-eslint/prefer-ts-expect-error`.
+** Disable the deprecated `@typescript-eslint/prefer-ts-expect-error`.
 +
 * Add `@jest/globals` to the `devDependencies` for the `jest/prefer-importing-jest-globals` rule.
 +
-* Disable and gradually enable new rules in the `eslint.config.js`.
+* Disable and gradually enable new rules in the `.eslintrc.js`.
 +
 [source,js]
 ----
@@ -429,7 +430,7 @@ by the https://eslint.style/rules[ESLint Stylistic rules].
 Replace the name of the customized rules with the new rules.
 See Stylistic https://eslint.style/guide/migration[migration] documentation for details.
 +
-* Disable and gradually enable new rules in the `eslint.config.js`.
+* Disable and gradually enable new rules in the `.eslintrc.js`.
 +
 [source,js]
 ----
@@ -455,7 +456,7 @@ module.exports = {
 
 == From `v0.18.1` to `v0.19.2`
 
-* Disable and gradually enable new rules in the `eslint.config.js`.
+* Disable and gradually enable new rules in the `.eslintrc.js`.
 +
 [source,js]
 ----
@@ -478,7 +479,7 @@ module.exports = {
 
 == From `v0.17.0` to `v0.18.1`
 
-* Disable and gradually enable new rules in the `eslint.config.js`.
+* Disable and gradually enable new rules in the `.eslintrc.js`.
 +
 [source,js]
 ----
@@ -539,8 +540,7 @@ if you have any.
 ** Replace `testing-library/no-await-sync-query` with `testing-library/no-await-sync-queries`.
 ** Replace `testing-library/no-render-in-setup` with `testing-library/no-render-in-lifecycle`.
 +
-
-* Disable new rules in the `eslint.config.js`.
+* Disable new rules in the `.eslintrc.js`.
 +
 [source,js]
 ----
@@ -589,7 +589,7 @@ module.exports = {
                 'jest/no-untyped-mock-factory': 'off', // auto-fixable
                 'unicorn/no-negated-condition': 'off', // auto-fixable
                 'unicorn/no-typeof-undefined': 'off', // auto-fixable
-                'unicorn/refer-set-size': 'off', // auto-fixable
+                'unicorn/prefer-set-size': 'off', // auto-fixable
             },
         },
         {

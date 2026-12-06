@@ -76,9 +76,9 @@ to `link:{eslint-config-tags}/v0.34.1[0.34.1]`:
 ** Patched `@angular-eslint` to `18.4.3`.
 +
 * Moved `typescriptEslintNamingConvention` from `@perfective/eslint-config-angular/rules`
-to `@perfective/eslint-config-angular/typescript-eslint.
+to `@perfective/eslint-config-angular/typescript-eslint`.
 +
-* Removed `@perfective/eslint-config/rules` re-exports from `@perfective/eslint-config`:
+* Removed the re-exports of `@perfective/eslint-config/rules` from `@perfective/eslint-config-angular/rules`:
 +
 ** `cypressImportNoExtraneousDependencies`,
 ** `ImportNoExtraneousDependencies`,
@@ -103,10 +103,10 @@ Import directly from `@perfective/eslint-config` instead, if needed.
 == v0.23.0
 
 * Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
-to `link:{eslint-config-tags}/v0.27.1[0.27.1]`.
+to `link:{eslint-config-tags}/v0.27.1[0.27.1]`:
 ** Supports TypeScript v5.6.
 +
-* Updated `@angular-eslint` to `18.4.0`.
+* Updated `@angular-eslint` to `18.4.0`:
 ** Enabled the `link:{eslint-angular-rules}/runtime-localize.md[@angular-eslint/runtime-localize]`
 rule as an error.
 
@@ -226,13 +226,14 @@ To update see the https://github.com/perfective/eslint-config-angular/blob/main/
 == v0.17.0-beta.1
 
 * Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]` to `link:{eslint-config-tags}/v0.22.0-beta[0.22.0-beta]`.
-* Patched `@angular-eslint` to `16.1.1`
+* Patched `@angular-eslint` to `16.1.1`:
 ** Re-enabled `@angular-eslint/require-localize-metadata` as an error.
+
 
 == v0.17.0-beta
 
 * Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]` to `link:{eslint-config-tags}/v0.21.0-beta.3[0.21.0-beta.3]`.
-* Updated `@angular-eslint` to `16.1.0`
+* Updated `@angular-eslint` to `16.1.0`:
 ** Enabled the `link:{eslint-angular-template-rules}/prefer-self-closing-tags.md[@angular-eslint/template/prefer-self-closing-tags]` rule as a warning.
 
 
@@ -266,9 +267,9 @@ To update see the https://github.com/perfective/eslint-config-angular/blob/main/
 
 * Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]` to `link:{eslint-config-tags}/v0.20.0[0.20.0]`.
 +
-* Updated `@angular-eslint` to `15.2.1`.
-** Enabled `link:{eslint-angular-template-rules}/accessibility-interactive-supports-focus.md[@angular-eslint/template/accessibility-interactive-supports-focus]` as an error.
-** Enabled `link:{eslint-angular-template-rules}/accessibility-role-has-required-aria.md[@angular-eslint/template/accessibility-role-has-required-aria]` as an error.
+* Updated `@angular-eslint` to `15.2.1`:
+** Enabled `@angular-eslint/template/accessibility-interactive-supports-focus` as an error.
+** Enabled `@angular-eslint/template/accessibility-role-has-required-aria` as an error.
 ** Enabled `link:{eslint-angular-template-rules}/attributes-order.md[@angular-eslint/template/attributes-order]` as a warning.
 ** Enabled `link:{eslint-angular-template-rules}/no-inline-styles.md[@angular-eslint/template/no-inline-styles]` as an error.
 ** Enabled `link:{eslint-angular-template-rules}/no-interpolation-in-attributes.md[@angular-eslint/template/no-interpolation-in-attributes]` as an error.
@@ -289,7 +290,7 @@ to `link:{eslint-config-tags}/v0.18.0[0.18.0]`.
 * Updated `@angular-eslint` to `14.0.2`:
 ** Enabled `link:{eslint-angular-rules}/require-localize-metadata.md[@angular-eslint/require-localize-metadata]` as an error;
 ** Enabled `link:{eslint-angular-template-rules}/button-has-type.md[@angular-eslint/template/button-has-type]` as an error;
-** Disabled `link:{eslint-angular-template-rules}/accessibility-label-for.md[@angular-eslint/template/accessibility-label-for]` as deprecated.
+** Disabled `@angular-eslint/template/accessibility-label-for` as deprecated.
 
 
 == v0.13.0
@@ -381,6 +382,7 @@ are now managed by the `@perfective/eslint-config` package.
 
 * Fix: disabled `rxjs/finnish` in the `community` config.
 
+
 == v0.8.0
 
 * Updated `@perfective/eslint-config` to `0.11.1`.
@@ -390,6 +392,7 @@ are now managed by the `@perfective/eslint-config` package.
 with `typescriptEslintTslintConfig` from `@perfective/eslint-config-angular/rules`.
 * Override `typescriptEslintNamingConvention` configuration.
 
+
 == v0.7.0
 
 * Added `@perfective/eslint-config-angular/template`
@@ -398,6 +401,7 @@ for the `@angular-eslint/template` plugin rules.
 * Upgraded `@perfective/eslint-config` to `0.10.0`.
 * Upgraded `@angular-eslint` to `0.8.0-beta.7`.
 * Upgraded `eslint-plugin-jest-dom` to `3.6.4`.
+
 
 == v0.6.0
 
@@ -411,6 +415,7 @@ for the `@angular-eslint/template` plugin rules.
 * Upgraded `eslint-plugin-jest-dom` to `3.3.0`.
 * Upgraded `eslint-plugin-rxjs-angular` to `1.0.3`.
 
+
 == v0.5.0
 
 * Upgraded `@perfective/eslint-config` to `0.8.0`.
@@ -420,6 +425,7 @@ for the `@angular-eslint/template` plugin rules.
 * Upgraded `eslint-plugin-rxjs-angular` to `1.0.2`.
 * Added `eslint-plugin-testing-library` support (`3.10.0`).
 
+
 == v0.4.0
 
 * Upgraded `@perfective/eslint-config` to `0.7.0`.
@@ -427,12 +433,14 @@ for the `@angular-eslint/template` plugin rules.
 * Upgraded `eslint-plugin-jest-dom` to `3.2.3`.
 * Upgraded `eslint-plugin-rxjs-angular` to `0.0.2-beta.6`.
 
+
 == v0.3.0
 
 * Upgraded `@perfective/eslint-config` to `0.6.0`.
 * Upgraded `eslint-plugin-jest-dom` to `3.1.4`.
 * Added `eslint-plugin-rxjs-angular` support.
 * Fix: enabled the `template-no-call-expression` Codelyzer rule.
+
 
 == v0.2.0
 
@@ -443,52 +451,64 @@ for the `@angular-eslint/template` plugin rules.
 (except template-specific rules).
 * Added `eslint-plugin-jest-dom` plugin support.
 
+
 == v0.1.11
 
 * Upgraded to `@perfective/eslint-config@0.4.1`.
 
+
 == v0.1.10
 
 * Upgraded to `@perfective/eslint-config@0.4.0`.
+
 
 == v0.1.9
 
 * Use `@perfective/eslint-config@0.3.0`.
 * Update the `CHANGELOG` format.
 
+
 == v0.1.8
 
 * Use `@perfective/eslint-config@0.2.12`.
+
 
 == v0.1.7
 
 * Use `@perfective/eslint-config@0.2.11`.
 
+
 == v0.1.6
 
 * Use `@perfective/eslint-config@0.2.10`.
+
 
 == v0.1.5
 
 * Use `@perfective/eslint-config@0.2.9`.
 
+
 == v0.1.4
 
 * Use `@perfective/eslint-config@0.2.8`.
 
+
 == v0.1.3
 
 * Fix: configs order.
+
 
 == v0.1.2
 
 * Add `eslint-config-angular/tslint/community` config.
 * [`tslint`] Disable `angular-whitespace` as deprecated.
 
+
 == v0.1.1
 
 * Adjust Codelyzer rules.
 * Fix: Codelyzer rules directory.
+
 
 == v0.1.0
 
