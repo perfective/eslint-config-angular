@@ -38,7 +38,7 @@
         "@angular-eslint/eslint-plugin": "^22.8.0",
         "@angular-eslint/eslint-plugin-template": "^22.8.0",
         "@angular-eslint/template-parser": "^22.8.0",
-        "@perfective/eslint-config": "~0.35.0",
+        "@perfective/eslint-config": "~0.35.1",
         "eslint": "^10.16.0",
         "eslint-plugin-rxjs-angular-x": "^1.0.1",
         "eslint-plugin-rxjs-x": "^1.0.7"
