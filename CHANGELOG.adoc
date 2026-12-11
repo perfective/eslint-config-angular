@@ -10,6 +10,8 @@
 +
 * Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
 to `link:{eslint-config-tags}/v0.35.1[0.35.1]`:
+** Requires Node.js `^22.22.2 || >=24.15.0` (dropped Node.js v20).
+** Supports TypeScript v6.0.
 ** Replaced `eslint-plugin-import` with `eslint-plugin-import-x`
 (the `import/*` rules are now `import-x/*`).
 ** Enabled the `objects` option of the
@@ -23,7 +25,7 @@ as an error.
 ** Enabled the `link:{eslint-angular-rules}/no-implicit-take-until-destroyed.md[@angular-eslint/no-implicit-take-until-destroyed]` rule
 as an error.
 ** Enabled the `link:{eslint-angular-rules}/reactive-context-must-read-signal.md[@angular-eslint/reactive-context-must-read-signal]` rule
-as an error.
+as an error, with the `checkResources` option (also checks `resource()` and `rxResource()`).
 ** Enabled the `link:{eslint-angular-template-rules}/no-multi-token-class-key.md[@angular-eslint/template/no-multi-token-class-key]` rule
 as an error.
 ** Enabled the `link:{eslint-angular-template-rules}/no-non-null-assertion.md[@angular-eslint/template/no-non-null-assertion]` rule
@@ -46,10 +48,10 @@ as off (conflicts with `@angular-eslint/template/no-inline-styles`).
 (its fixer drops spread elements).
 ** Changed the `link:{eslint-angular-rules}/consistent-component-styles.md[@angular-eslint/consistent-component-styles]`
 rule severity to a warning, as it is fixable.
-** Allowed an explicit `OnPush` in the
-`link:{eslint-angular-rules}/prefer-on-push-component-change-detection.md[@angular-eslint/prefer-on-push-component-change-detection]` rule.
-** Allowed an explicit `standalone: true` in the
-`link:{eslint-angular-rules}/prefer-standalone.md[@angular-eslint/prefer-standalone]` rule.
+** The `link:{eslint-angular-rules}/prefer-on-push-component-change-detection.md[@angular-eslint/prefer-on-push-component-change-detection]` rule
+no longer requires `changeDetection: ChangeDetectionStrategy.OnPush`
+(`OnPush` is the default since Angular v22),
+and reports only a component that opts out of `OnPush`.
 ** Required a key code in the
 `link:{eslint-angular-template-rules}/click-events-have-key-events.md[@angular-eslint/template/click-events-have-key-events]` rule.
 ** Removed the `@angular-eslint/no-conflicting-lifecycle` rule
