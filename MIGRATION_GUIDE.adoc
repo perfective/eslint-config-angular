@@ -11,6 +11,53 @@ Migration between minor versions follows the same steps:
 ** check for regressions.
 
 
+== From `v0.27.0` to `v0.28.0`
+
+* *Update ESLint to v10 and the peer dependencies*:
++
+_If explicitly configured in `package.json`_
++
+** `@angular-eslint/eslint-plugin`, `@angular-eslint/eslint-plugin-template`,
+and `@angular-eslint/template-parser` to `^22.8.0`;
+** `@perfective/eslint-config` to `~0.35.1`;
+** `eslint` to `^10.16.0`;
+** `eslint-plugin-rxjs-x` to `^1.0.7`;
+** `eslint-plugin-rxjs-angular-x` to `^1.0.1`;
+** replace `eslint-plugin-import` with `eslint-plugin-import-x`.
++
+* *Rename the `import/*` rules to `import-x/*`*
+in your configs and in the `eslint-disable` comments.
++
+* *Remove `@angular-eslint/no-conflicting-lifecycle`*
+from your configs and `eslint-disable` comments, as the plugin no longer has it.
++
+* *Disable and gradually enable new rules*:
++
+.eslint.config.js
+[source,javascript]
+----
+import { perfectiveEslintAngularConfig } from '@perfective/eslint-config-angular';
+
+export default perfectiveEslintAngularConfig([
+    // ...Optional plugins configs...
+    {
+        rules: {
+            '@angular-eslint/computed-must-return': 'off',
+            '@angular-eslint/no-global-document': 'off',
+            '@angular-eslint/no-implicit-take-until-destroyed': 'off',
+            '@angular-eslint/reactive-context-must-read-signal': 'off',
+            '@angular-eslint/template/no-multi-token-class-key': 'off',
+            '@angular-eslint/template/no-non-null-assertion': 'off',
+            '@angular-eslint/template/no-outerhtml': 'off',
+            '@angular-eslint/template/prefer-class-binding': 'off',
+            '@angular-eslint/template/prefer-let-for-async-pipe': 'off',
+            '@angular-eslint/template/require-switch-default': 'off',
+        },
+    },
+]);
+----
+
+
 == From `v0.26.0` to `v0.27.0`
 
 * *Disable and gradually enable new rules*:
