@@ -1,5 +1,6 @@
 = Migration Guide
 :eslint-angular-template-rules: https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules
+:eslint-config-migration: https://github.com/perfective/eslint-config/blob/v0.35.1/MIGRATION_GUIDE.adoc
 
 Migration between minor versions follows the same steps:
 
@@ -13,6 +14,8 @@ Migration between minor versions follows the same steps:
 
 == From `v0.27.0` to `v0.28.0`
 
+* *Update Node.js to `^22.22.2 || >=24.15.0`* (Node.js v20 is no longer supported).
++
 * *Update ESLint to v10 and the peer dependencies*:
 +
 _If explicitly configured in `package.json`_
@@ -31,6 +34,11 @@ in your configs and in the `eslint-disable` comments.
 * *Remove `@angular-eslint/no-conflicting-lifecycle`*
 from your configs and `eslint-disable` comments, as the plugin no longer has it.
 +
+* *Follow the steps of `@perfective/eslint-config`*
+in the "From `v0.34.0` to `v0.35.0`" section of its `link:{eslint-config-migration}[migration guide]`,
+including its list of the new and stricter rules to disable.
+`eslint-plugin-rxjs-x` stays a required peer dependency of this package.
++
 * *Disable and gradually enable new rules*:
 +
 .eslint.config.js
@@ -46,6 +54,7 @@ export default perfectiveEslintAngularConfig([
             '@angular-eslint/no-global-document': 'off',
             '@angular-eslint/no-implicit-take-until-destroyed': 'off',
             '@angular-eslint/reactive-context-must-read-signal': 'off',
+            '@angular-eslint/template/click-events-have-key-events': 'off', // Now requires a key code
             '@angular-eslint/template/no-multi-token-class-key': 'off',
             '@angular-eslint/template/no-non-null-assertion': 'off',
             '@angular-eslint/template/no-outerhtml': 'off',

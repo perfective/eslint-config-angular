@@ -16,6 +16,9 @@ to `link:{eslint-config-tags}/v0.35.1[0.35.1]`:
 (the `import/*` rules are now `import-x/*`).
 ** Enabled the `objects` option of the
 `link:{eslint-rxjs-rules}/finnish.md[rxjs-x/finnish]` rule in the Angular override.
+** Enabled new rules and stricter options of the base config.
+See the `link:{eslint-config-tags}/v0.35.0[0.35.0]` and `link:{eslint-config-tags}/v0.35.1[0.35.1]` release notes
+for the full list.
 +
 * Upgraded `@angular-eslint` to `22.8.0`:
 ** Enabled the `link:{eslint-angular-rules}/computed-must-return.md[@angular-eslint/computed-must-return]` rule
@@ -55,7 +58,7 @@ and reports only a component that opts out of `OnPush`.
 ** Required a key code in the
 `link:{eslint-angular-template-rules}/click-events-have-key-events.md[@angular-eslint/template/click-events-have-key-events]` rule.
 ** Removed the `@angular-eslint/no-conflicting-lifecycle` rule
-(deprecated in `21.0.0`, removed in `@angular-eslint` v22).
+(deprecated in `21.0.0`, removed in `22.0.0`).
 +
 * Upgraded `eslint-plugin-rxjs-x` to `1.0.7`.
 +
