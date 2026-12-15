@@ -2,6 +2,68 @@
 :eslint-config-tags: https://github.com/perfective/eslint-config/releases/tag
 :eslint-angular-rules: https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules
 :eslint-angular-template-rules: https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules
+:eslint-rxjs-rules: https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/blob/main/docs/rules
+
+== v0.28.0
+
+* **Migrated to ESLint v10** (`eslint` peer dependency `^10.16.0`).
++
+* Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
+to `link:{eslint-config-tags}/v0.35.1[0.35.1]`:
+** Requires Node.js `^22.22.2 || >=24.15.0` (dropped Node.js v20).
+** Supports TypeScript v6.0.
+** Replaced `eslint-plugin-import` with `eslint-plugin-import-x`
+(the `import/*` rules are now `import-x/*`).
+** Enabled the `objects` option of the
+`link:{eslint-rxjs-rules}/finnish.md[rxjs-x/finnish]` rule in the Angular override.
+** Enabled new rules and stricter options of the base config.
+See the `link:{eslint-config-tags}/v0.35.0[0.35.0]` and `link:{eslint-config-tags}/v0.35.1[0.35.1]` release notes
+for the full list.
++
+* Upgraded `@angular-eslint` to `22.8.0`:
+** Enabled the `link:{eslint-angular-rules}/computed-must-return.md[@angular-eslint/computed-must-return]` rule
+as an error.
+** Enabled the `link:{eslint-angular-rules}/no-global-document.md[@angular-eslint/no-global-document]` rule
+as an error.
+** Enabled the `link:{eslint-angular-rules}/no-implicit-take-until-destroyed.md[@angular-eslint/no-implicit-take-until-destroyed]` rule
+as an error.
+** Enabled the `link:{eslint-angular-rules}/reactive-context-must-read-signal.md[@angular-eslint/reactive-context-must-read-signal]` rule
+as an error, with the `checkResources` option (also checks `resource()` and `rxResource()`).
+** Enabled the `link:{eslint-angular-template-rules}/no-multi-token-class-key.md[@angular-eslint/template/no-multi-token-class-key]` rule
+as an error.
+** Enabled the `link:{eslint-angular-template-rules}/no-non-null-assertion.md[@angular-eslint/template/no-non-null-assertion]` rule
+as an error.
+** Enabled the `link:{eslint-angular-template-rules}/no-outerhtml.md[@angular-eslint/template/no-outerhtml]` rule
+as an error.
+** Enabled the `link:{eslint-angular-template-rules}/prefer-class-binding.md[@angular-eslint/template/prefer-class-binding]` rule
+as an error.
+** Enabled the `link:{eslint-angular-template-rules}/prefer-let-for-async-pipe.md[@angular-eslint/template/prefer-let-for-async-pipe]` rule
+as an error.
+** Enabled the `link:{eslint-angular-template-rules}/require-switch-default.md[@angular-eslint/template/require-switch-default]` rule
+as an error.
+** Added the `link:{eslint-angular-rules}/inject-at-top.md[@angular-eslint/inject-at-top]` rule
+as off (conflicts with `@typescript-eslint/member-ordering`).
+** Added the `link:{eslint-angular-rules}/prefer-service-decorator.md[@angular-eslint/prefer-service-decorator]` rule
+as off (its fixer drops spread properties).
+** Added the `link:{eslint-angular-template-rules}/prefer-style-binding.md[@angular-eslint/template/prefer-style-binding]` rule
+as off (conflicts with `@angular-eslint/template/no-inline-styles`).
+** Disabled the `link:{eslint-angular-rules}/sort-keys-in-type-decorator.md[@angular-eslint/sort-keys-in-type-decorator]` rule
+(its fixer drops spread elements).
+** Changed the `link:{eslint-angular-rules}/consistent-component-styles.md[@angular-eslint/consistent-component-styles]`
+rule severity to a warning, as it is fixable.
+** The `link:{eslint-angular-rules}/prefer-on-push-component-change-detection.md[@angular-eslint/prefer-on-push-component-change-detection]` rule
+no longer requires `changeDetection: ChangeDetectionStrategy.OnPush`
+(`OnPush` is the default since Angular v22),
+and reports only a component that opts out of `OnPush`.
+** Required a key code in the
+`link:{eslint-angular-template-rules}/click-events-have-key-events.md[@angular-eslint/template/click-events-have-key-events]` rule.
+** Removed the `@angular-eslint/no-conflicting-lifecycle` rule
+(deprecated in `21.0.0`, removed in `22.0.0`).
++
+* Upgraded `eslint-plugin-rxjs-x` to `1.0.7`.
++
+* Upgraded `eslint-plugin-rxjs-angular-x` to `1.0.1`.
+
 
 == v0.27.0
 
