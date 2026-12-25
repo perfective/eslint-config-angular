@@ -92,6 +92,7 @@ export function angularConfig(): Linter.Config {
             // TODO: checkResources matches any function named resource() or rxResource(), not only the Angular API
             '@angular-eslint/reactive-context-must-read-signal': ['error', {
                 checkResources: true,
+                followLocalCalls: true,
             }],
             // TODO: Does not support outside directory paths (e.g. ../common.scss)
             '@angular-eslint/relative-url-prefix': 'error',
