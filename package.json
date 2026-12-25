@@ -35,7 +35,7 @@
         "test:build": "gulp spec && NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" jest --clearCache && NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" jest --collectCoverage"
     },
     "peerDependencies": {
-        "@angular-eslint/eslint-plugin": "^22.8.0",
+        "@angular-eslint/eslint-plugin": "^22.9.0",
         "@angular-eslint/eslint-plugin-template": "^22.8.0",
         "@angular-eslint/template-parser": "^22.8.0",
         "@perfective/eslint-config": "~0.35.1",
@@ -44,7 +44,7 @@
         "eslint-plugin-rxjs-x": "^1.0.7"
     },
     "devDependencies": {
-        "@angular-eslint/eslint-plugin": "22.8.0",
+        "@angular-eslint/eslint-plugin": "22.9.0",
         "@angular-eslint/eslint-plugin-template": "22.8.0",
         "@angular-eslint/template-parser": "22.8.0",
         "@asciidoctor/gulp-asciidoctor": "^2.2.5",
