@@ -21,6 +21,8 @@ to `link:{eslint-config-tags}/v0.36.0[0.36.0]`:
 ** Supports TypeScript v6.0.
 ** Replaced `eslint-plugin-import` with `eslint-plugin-import-x`
 (the `import/*` rules are now `import-x/*`).
+** Applied the base rules and required plugins only to JavaScript and TypeScript files.
+Component templates no longer get those reports, including `@stylistic/eol-last`.
 ** Enabled the `objects` option of the
 `link:{eslint-rxjs-rules}/finnish.md[rxjs-x/finnish]` rule in the Angular override.
 ** Enabled new rules and stricter options of the `0.35.0` and `0.35.1` base config.
@@ -186,12 +188,21 @@ no longer requires `changeDetection: ChangeDetectionStrategy.OnPush`
 and reports only a component that opts out of `OnPush`.
 ** Required a key code in the
 `link:{eslint-angular-template-rules}/click-events-have-key-events.md[@angular-eslint/template/click-events-have-key-events]` rule.
+** The `link:{eslint-angular-template-rules}/conditional-complexity.md[@angular-eslint/template/conditional-complexity]` rule
+now checks control flow such as `@if`.
+** The `link:{eslint-angular-rules}/prefer-signal-model.md[@angular-eslint/prefer-signal-model]` rule
+now reports matching `input.required()` and `output()` pairs,
+skips transformed inputs and mismatched explicit types,
+and can rewrite the removed output's `.emit()` calls to `.set()`.
 ** Removed the `@angular-eslint/no-conflicting-lifecycle` rule
 (deprecated in `21.0.0`, removed in `22.0.0`).
 +
 * Upgraded `eslint-plugin-rxjs-x` to `1.0.8`.
 +
 * Upgraded `eslint-plugin-rxjs-angular-x` to `1.0.1`.
++
+* A backport to an older supported `0.x` line uses the `lts-v0.<minor>` dist-tag.
+The `latest` and `lts-*` dist-tags identify the supported versions.
 
 
 == v0.27.0
