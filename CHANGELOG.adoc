@@ -2,9 +2,6 @@
 :eslint-config-tags: https://github.com/perfective/eslint-config/releases/tag
 :eslint-angular-rules: https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules
 :eslint-angular-template-rules: https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules
-:eslint-rxjs-rules: https://github.com/JasonWeinzierl/eslint-plugin-rxjs-x/blob/main/docs/rules
-:stylistic-rules: https://eslint.style/rules
-:eslint-jsdoc-rules: https://github.com/gajus/eslint-plugin-jsdoc/blob/main/docs/rules
 
 == v0.28.0
 
@@ -14,8 +11,6 @@
 to `link:{eslint-config-tags}/v0.36.0[0.36.0]`:
 ** Requires Node.js `^22.22.2 || >=24.15.0` (dropped Node.js v20).
 ** Supports TypeScript v6.0.
-** Enabled the `objects` option of the
-`link:{eslint-rxjs-rules}/finnish.md[rxjs-x/finnish]` rule in the Angular override.
 ** See the `link:{eslint-config-tags}/v0.35.0[0.35.0]`,
 `link:{eslint-config-tags}/v0.35.1[0.35.1]`,
 and `link:{eslint-config-tags}/v0.36.0[0.36.0]` changelog sections
