@@ -20,14 +20,14 @@ to `link:{eslint-config-tags}/v0.36.0[0.36.0]`:
 ** Requires Node.js `^22.22.2 || >=24.15.0` (dropped Node.js v20).
 ** Supports TypeScript v6.0.
 ** Replaced `eslint-plugin-import` with `eslint-plugin-import-x`
-(the `import/*` rules are now `import-x/*`).
+(the `+import/*+` rules are now `+import-x/*+`).
 ** Enabled the `objects` option of the
 `link:{eslint-rxjs-rules}/finnish.md[rxjs-x/finnish]` rule in the Angular override.
 ** Enabled new rules and stricter options of the `0.35.0` and `0.35.1` base config.
 See the `link:{eslint-config-tags}/v0.35.0[0.35.0]` and `link:{eslint-config-tags}/v0.35.1[0.35.1]` release notes
 for that part of the update.
 ** The core rules and the required plugins of the base config apply only to JavaScript and TypeScript files.
-They no longer run on `**/*.component.html` templates,
+They no longer run on `+**/*.component.html+` templates,
 so reports such as `@stylistic/eol-last` no longer appear on templates.
 ** Added the required `transitiveDependencies: Record<string, string[]>` property
 to the `ImportNoExtraneousDependencies` interface in `@perfective/eslint-config/import`.
@@ -37,7 +37,7 @@ to the `ImportNoExtraneousDependencies` interface in `@perfective/eslint-config/
 checks property names with astral Unicode letters
 (for example, `obj.𐐀 = function wrong() {};`).
 *** The `link:{eslint-rules}/no-proto[no-proto]` rule
-reports `__proto__` in destructuring patterns.
+reports `+__proto__+` in destructuring patterns.
 ** Updated `typescript-eslint` to `8.77.0`:
 *** Enabled the `link:{ts-eslint-rules}/no-unsafe-operand/[@typescript-eslint/no-unsafe-operand]` rule
 as an error.
