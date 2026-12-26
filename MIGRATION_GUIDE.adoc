@@ -90,8 +90,15 @@ Move the condition into a component property, a `computed()` signal, or a pipe.
 +
 `@angular-eslint/prefer-signal-model` also reports `input.required()` and `output()` pairs
 (for example, `value = input.required<string>()` and `valueChange = output<string>()`).
-Replace each pair with `model.required()`:
-the fixer rewrites the `.emit()` calls of the removed output to `.set()`.
+Before you replace a pair with `model.required()`,
+check the input and output aliases and the existing template bindings.
+The fixer keeps an input alias,
+so `input.required<string>({ alias: 'amount' })` paired with `valueChange`
+becomes a model whose change event is `amountChange`.
+Consumers that listen for `(valueChange)` then stop receiving events.
+The rule can also report a pair without a fix
+when the output is used outside `.emit()` calls, for example in a subscription.
+When the fixer applies, it rewrites the `.emit()` calls of the removed output to `.set()`.
 +
 To migrate gradually, turn these rules off and enable them later (see the example below).
 +
