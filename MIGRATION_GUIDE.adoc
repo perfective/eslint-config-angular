@@ -95,6 +95,13 @@ the fixer rewrites the `.emit()` calls of the removed output to `.set()`.
 +
 To migrate gradually, turn these rules off and enable them later (see the example below).
 +
+* *Component templates no longer run the base rules*
++
+`@perfective/eslint-config` `0.35.0` applies its core rules and required plugins
+only to JavaScript and TypeScript files.
+Reports such as `@stylistic/eol-last` no longer appear on `**/*.component.html`.
+The Angular template rules still run.
++
 * *Follow the `v0.36.0` steps of `@perfective/eslint-config`*
 in the "From `v0.35.0` to `v0.36.0`" section of its `link:{eslint-config-migration}[migration guide]`.
 +
