@@ -3,6 +3,78 @@
 :eslint-angular-rules: https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin/docs/rules
 :eslint-angular-template-rules: https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules
 
+== v0.28.0
+
+* **Migrated to ESLint v10** (`eslint` peer dependency `^10.17.0`).
++
+* Updated `link:https://github.com/perfective/eslint-config[@perfective/eslint-config]`
+to `link:{eslint-config-tags}/v0.36.0[0.36.0]`:
+** Requires Node.js `^22.22.2 || >=24.15.0` (dropped Node.js v20).
+** Supports TypeScript v6.0.
+** See the `link:{eslint-config-tags}/v0.35.0[0.35.0]`,
+`link:{eslint-config-tags}/v0.35.1[0.35.1]`,
+and `link:{eslint-config-tags}/v0.36.0[0.36.0]` changelog sections
+for the other changes in that update.
++
+* Upgraded `@angular-eslint` to `22.9.0`:
+** Enabled the `link:{eslint-angular-rules}/computed-must-return.md[@angular-eslint/computed-must-return]` rule
+as an error.
+** Enabled the `link:{eslint-angular-rules}/no-global-document.md[@angular-eslint/no-global-document]` rule
+as an error.
+** Enabled the `link:{eslint-angular-rules}/no-implicit-take-until-destroyed.md[@angular-eslint/no-implicit-take-until-destroyed]` rule
+as an error.
+** Enabled the `link:{eslint-angular-rules}/reactive-context-must-read-signal.md[@angular-eslint/reactive-context-must-read-signal]` rule
+as an error, with the `checkResources` option (also checks `resource()` and `rxResource()`)
+and the `followLocalCalls` option
+(also looks inside functions declared in the same file
+and inside `private` and `#private` methods and getters).
+The plugin defaults of both options are `false`.
+** Enabled the `link:{eslint-angular-template-rules}/no-multi-token-class-key.md[@angular-eslint/template/no-multi-token-class-key]` rule
+as an error.
+** Enabled the `link:{eslint-angular-template-rules}/no-non-null-assertion.md[@angular-eslint/template/no-non-null-assertion]` rule
+as an error.
+** Enabled the `link:{eslint-angular-template-rules}/no-outerhtml.md[@angular-eslint/template/no-outerhtml]` rule
+as an error.
+** Enabled the `link:{eslint-angular-template-rules}/prefer-class-binding.md[@angular-eslint/template/prefer-class-binding]` rule
+as an error.
+** Enabled the `link:{eslint-angular-template-rules}/prefer-let-for-async-pipe.md[@angular-eslint/template/prefer-let-for-async-pipe]` rule
+as an error.
+** Enabled the `link:{eslint-angular-template-rules}/require-switch-default.md[@angular-eslint/template/require-switch-default]` rule
+as an error.
+** Added the `link:{eslint-angular-rules}/inject-at-top.md[@angular-eslint/inject-at-top]` rule
+as off (conflicts with `@typescript-eslint/member-ordering`).
+** Added the `link:{eslint-angular-rules}/prefer-service-decorator.md[@angular-eslint/prefer-service-decorator]` rule
+as off (its fixer drops spread properties).
+** Added the `link:{eslint-angular-template-rules}/prefer-style-binding.md[@angular-eslint/template/prefer-style-binding]` rule
+as off (conflicts with `@angular-eslint/template/no-inline-styles`).
+** Disabled the `link:{eslint-angular-rules}/sort-keys-in-type-decorator.md[@angular-eslint/sort-keys-in-type-decorator]` rule
+(its fixer drops spread elements).
+** Changed the `link:{eslint-angular-rules}/consistent-component-styles.md[@angular-eslint/consistent-component-styles]`
+rule severity to a warning, as it is fixable.
+** The `link:{eslint-angular-rules}/prefer-on-push-component-change-detection.md[@angular-eslint/prefer-on-push-component-change-detection]` rule
+no longer requires `changeDetection: ChangeDetectionStrategy.OnPush`
+(`OnPush` is the default since Angular v22),
+and reports only a component that opts out of `OnPush`.
+** Required a key code in the
+`link:{eslint-angular-template-rules}/click-events-have-key-events.md[@angular-eslint/template/click-events-have-key-events]` rule.
+** The `link:{eslint-angular-template-rules}/conditional-complexity.md[@angular-eslint/template/conditional-complexity]` rule
+also checks control flow blocks (for example, `@if (a && b && c && d) { … }`).
+** The `link:{eslint-angular-rules}/prefer-signal-model.md[@angular-eslint/prefer-signal-model]` rule
+also reports `input.required()` and `output()` pairs,
+skips transformed inputs and pairs with different explicit types,
+and its fixer rewrites the `.emit()` calls of the removed output to `.set()`.
+** Removed the `@angular-eslint/no-conflicting-lifecycle` rule
+(deprecated in `21.0.0`, removed in `22.0.0`).
++
+* Upgraded `eslint-plugin-rxjs-x` to `1.0.8`.
++
+* Upgraded `eslint-plugin-rxjs-angular-x` to `1.0.1`.
++
+* Started to publish backports to older supported `0.x` lines with the `lts-v0.<minor>` npm dist-tag
+(for example, `lts-v0.27`).
+Only the versions of the `latest` and `lts-*` dist-tags are supported.
+
+
 == v0.27.0
 
 * Upgraded `@angular-eslint` to `21.1.0`:

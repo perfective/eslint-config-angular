@@ -1,5 +1,6 @@
 = Migration Guide
 :eslint-angular-template-rules: https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules
+:eslint-config-migration: https://github.com/perfective/eslint-config/blob/v0.36.0/MIGRATION_GUIDE.adoc
 
 Migration between minor versions follows the same steps:
 
@@ -9,6 +10,458 @@ Migration between minor versions follows the same steps:
 ** remove one or more rules from the list;
 ** fix errors or check auto-fixes of warnings;
 ** check for regressions.
+
+
+== From `v0.27.0` to `v0.28.0`
+
+* *Update Node.js to `^22.22.2 || >=24.15.0`* (Node.js v20 is no longer supported).
++
+* *Update ESLint to v10 and the peer dependencies*:
++
+_If explicitly configured in_ `package.json`
++
+** `@angular-eslint/eslint-plugin`, `@angular-eslint/eslint-plugin-template`,
+and `@angular-eslint/template-parser` to `^22.9.0`;
+** `@perfective/eslint-config` to `~0.36.0`;
+** `eslint` to `^10.17.0`;
+** `eslint-plugin-rxjs-x` to `^1.0.8`;
+** `eslint-plugin-rxjs-angular-x` to `^1.0.1`;
+** replace `eslint-plugin-import` with `eslint-plugin-import-x`.
++
+npm installs the required peer dependencies of `@perfective/eslint-config`,
+including `eslint-plugin-unicorn` v81 (a new major version).
+If your `package.json` lists a required peer of that package
+(for example, `eslint`, `typescript-eslint`, or `eslint-plugin-unicorn`),
+update it in the same command.
+Otherwise, npm fails with `ERESOLVE`.
+Install the optional plugins that you use with the versions in those `peerDependencies`
+(for example, `eslint-plugin-jest@^29.18.3` and `eslint-plugin-cypress@^7.3.0`).
++
+* *Rename the `+import/*+` rules to `+import-x/*+`*
+in your configs and in the `eslint-disable` comments.
+Also rename the `+import/*+` settings (for example, `import/resolver`, `import/parsers`, and `import/extensions`)
+to `+import-x/*+`.
+`eslint-plugin-import-x` has no `enforce-node-protocol-usage` rule:
+remove the overrides and the `eslint-disable` comments of `import/enforce-node-protocol-usage`,
+and use `unicorn/prefer-node-protocol` instead.
++
+* *Remove `@angular-eslint/no-conflicting-lifecycle`*
+from your configs and `eslint-disable` comments, as the plugin no longer has it.
++
+* *Follow the steps of `@perfective/eslint-config`*
+in the "From v0.34.0 to v0.35.0" section of its `link:{eslint-config-migration}[migration guide]`.
+The example below includes its list of the new and stricter rules to disable.
+`eslint-plugin-rxjs-x` stays a required peer dependency of this package.
++
+* *Add `transitiveDependencies` to the `ImportNoExtraneousDependencies` objects*
++
+The `ImportNoExtraneousDependencies` interface (`@perfective/eslint-config/import`)
+has a new required `transitiveDependencies: Record<string, string[]>` property.
+`importNoExtraneousDependencies()` sets it to `{}`.
+An object that you type with the interface fails to compile (`TS2741`)
+until it has `transitiveDependencies`.
++
+* *Remove the `import-x/no-unused-modules` workaround*
++
+`eslint-plugin-import-x` no longer prints a warning about the `FileEnumerator` API on ESLint v10.
+If you followed the `v0.35.0` guide to hide that warning, remove the workaround:
+
+** remove the `'import-x/no-unused-modules': 'off'` entry that you added only to hide the warning;
+** remove the `suppressMissingFileEnumeratorAPIWarning` option: it is deprecated and has no effect.
++
+The config enables neither `missingExports` nor `unusedExports`,
+so the rule still reports nothing by default.
++
+* *Keep the previous key-code behavior while you migrate*
++
+`@angular-eslint/template/click-events-have-key-events` is already an error in `v0.27.0`.
+This release sets `requireKeyCode: true`.
+To keep the previous check while you add key codes, set `requireKeyCode` to `false`
+in a config object for `+**/*.component.html+` (see the example below).
+The `@angular-eslint/template` plugin is registered only for these files,
+so an unscoped `'error'` entry fails with `Could not find plugin "@angular-eslint/template"`
+on `.ts` and `.js` files.
+Turning the rule `'off'` also drops the check that a click has a key event.
++
+* *Simplify conditions and migrate to `model()` where the existing Angular rules report more*
++
+`@angular-eslint/template/conditional-complexity` also checks control flow blocks.
+For example, it reports `@if (a && b && c && d) { … }`.
+Move the condition into a component property, a `computed()` signal, or a pipe.
++
+`@angular-eslint/prefer-signal-model` also reports `input.required()` and `output()` pairs
+(for example, `value = input.required<string>()` and `valueChange = output<string>()`).
+Before you replace a pair with `model.required()`,
+check the input and output aliases and the existing template bindings.
+The fixer keeps an input alias,
+so `input.required<string>({ alias: 'amount' })` paired with `valueChange`
+becomes a model whose change event is `amountChange`.
+Consumers that listen for `(valueChange)` then stop receiving events.
+The rule can also report a pair without a fix
+when the output is used outside `.emit()` calls, for example in a subscription.
+When the fixer applies, it rewrites the `.emit()` calls of the removed output to `.set()`.
++
+To migrate gradually, turn these rules off and enable them later (see the example below).
++
+* *Component templates no longer run the base rules*
++
+`@perfective/eslint-config` `0.35.0` applies its core rules and required plugins
+only to JavaScript and TypeScript files.
+Reports such as `@stylistic/eol-last` no longer appear on `+**/*.component.html+`.
+The Angular template rules still run.
++
+* *Follow the `v0.36.0` steps of `@perfective/eslint-config`*
+in the "From v0.35.0 to v0.36.0" section of its `link:{eslint-config-migration}[migration guide]`.
++
+* *Disable and gradually enable new and stricter rules*:
++
+The example turns off the newly enabled Angular rules,
+the two existing Angular rules that report more,
+and the new and stricter rules of `@perfective/eslint-config` `0.35.0` and `0.36.0`.
+The list includes the newly enabled rules,
+the rules that changed from a warning to an error,
+the rules with stricter options,
+and the rules that report more after the plugin updates.
+The core `no-loop-func` and `no-restricted-imports` rules
+are newly enabled for TypeScript files only,
+so the example turns them off only for these files,
+to keep their checks of JavaScript files.
+Merge these entries into the `rules` of your existing config objects:
+a key that is already in the object fails `no-dupe-keys`.
+ESLint accepts `'off'` for a rule of a plugin that no config registers,
+so you can keep the entries of the optional plugins that you do not use.
+The example does not turn off `unicorn/filename-case` and `jsdoc/check-tag-names`,
+as they still check filenames and the other tag names.
+Handle their new reports
+with the "Check the directory names" and "Check the JSDoc tag names" steps
+of the base `0.35.0` migration guide.
++
+.eslint.config.js
+[source,javascript]
+----
+import { perfectiveEslintAngularConfig } from '@perfective/eslint-config-angular';
+import { typescriptFiles } from '@perfective/eslint-config';
+
+export default perfectiveEslintAngularConfig([
+    // ...Optional plugins configs...
+    {
+        rules: {
+            // Angular rules that are new or stricter in this release
+            '@angular-eslint/computed-must-return': 'off',
+            '@angular-eslint/no-global-document': 'off',
+            '@angular-eslint/no-implicit-take-until-destroyed': 'off',
+            '@angular-eslint/reactive-context-must-read-signal': 'off',
+            '@angular-eslint/prefer-signal-model': 'off', // Also reports input.required() pairs
+            '@angular-eslint/template/conditional-complexity': 'off', // Also checks control flow blocks
+            '@angular-eslint/template/no-multi-token-class-key': 'off',
+            '@angular-eslint/template/no-non-null-assertion': 'off',
+            '@angular-eslint/template/no-outerhtml': 'off',
+            '@angular-eslint/template/prefer-class-binding': 'off',
+            '@angular-eslint/template/prefer-let-for-async-pipe': 'off',
+            '@angular-eslint/template/require-switch-default': 'off',
+            // Existing @perfective/eslint-config rules that report more problems
+            'func-name-matching': 'off',
+            'no-proto': 'off',
+            '@stylistic/indent': 'off',
+            '@stylistic/max-len': 'off',
+            '@typescript-eslint/no-redundant-type-constituents': 'off',
+            '@typescript-eslint/no-unnecessary-type-assertion': 'off',
+            '@typescript-eslint/prefer-optional-chain': 'off',
+            'import-x/export': 'off',
+            'import-x/namespace': 'off',
+            'import-x/no-cycle': 'off',
+            'import-x/no-default-export': 'off',
+            'import-x/no-duplicates': 'off',
+            'import-x/no-import-module-exports': 'off',
+            'import-x/no-unresolved': 'off',
+            'jsdoc/check-param-names': 'off',
+            'jsdoc/imports-as-dependencies': 'off',
+            'jsdoc/no-undefined-types': 'off',
+            'jsdoc/require-description-complete-sentence': 'off',
+            'jsdoc/require-rejects': 'off',
+            'rxjs-x/no-internal': 'off',
+            'unicorn/custom-error-definition': 'off',
+            'unicorn/no-invalid-argument-count': 'off',
+            'unicorn/no-unnecessary-array-flat-map': 'off',
+            'unicorn/no-unnecessary-default-arguments': 'off',
+            'unicorn/no-unsafe-string-replacement': 'off',
+            'unicorn/no-useless-spread': 'off',
+            'unicorn/prefer-class-fields': 'off',
+            'unicorn/prefer-default-parameters': 'off',
+            'unicorn/prefer-import-meta-properties': 'off',
+            'unicorn/prefer-minimal-ternary': 'off',
+            'unicorn/prefer-modern-dom-apis': 'off',
+            'max-nested-callbacks': 'off',
+            'no-constant-binary-expression': 'off',
+            'no-shadow-restricted-names': 'off',
+            'no-unmodified-loop-condition': 'off',
+            '@stylistic/no-extra-parens': 'off',
+            '@stylistic/no-multi-spaces': 'off',
+            '@typescript-eslint/adjacent-overload-signatures': 'off',
+            '@typescript-eslint/await-thenable': 'off',
+            '@typescript-eslint/no-misused-promises': 'off',
+            'import-x/extensions': 'off',
+            'jest/no-conditional-in-test': 'off',
+            'jest/valid-expect-with-promise': 'off',
+            'jsdoc/tag-lines': 'off',
+            'jsdoc/type-formatting': 'off',
+            'rxjs-x/finnish': 'off',
+            'unicorn/expiring-todo-comments': 'off',
+            'unicorn/explicit-length-check': 'off',
+            'unicorn/no-immediate-mutation': 'off',
+            'unicorn/numeric-separators-style': 'off',
+            'unicorn/prefer-dom-node-text-content': 'off',
+            'unicorn/prefer-math-min-max': 'off',
+            'unicorn/prefer-math-trunc': 'off',
+            // New @perfective/eslint-config rules
+            // typescript-eslint
+            '@typescript-eslint/no-generated-empty-object-type': 'off',
+            '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
+            '@typescript-eslint/no-unsafe-enum-assignment': 'off',
+            '@typescript-eslint/related-getter-setter-pairs': 'off',
+            '@typescript-eslint/strict-void-return': 'off',
+            '@typescript-eslint/no-unsafe-operand': 'off',
+            '@typescript-eslint/no-unused-destructure-type-properties': 'off',
+            // @stylistic/eslint-plugin
+            '@stylistic/jsx-shorthand-boolean': 'off',
+            '@stylistic/jsx-shorthand-fragment': 'off',
+            '@stylistic/list-style': 'off',
+            // eslint-plugin-import-x
+            'import-x/avoid-re-export-all': 'off',
+            'import-x/prefer-namespace-import': 'off',
+            'import-x/no-self-package-import': 'off',
+            // eslint-plugin-jsdoc
+            'jsdoc/no-unnecessary-type-assertion': 'off',
+            'jsdoc/normalize-see-links': 'off',
+            // eslint-plugin-n
+            'n/prefer-global/crypto': 'off',
+            'n/prefer-global/timers': 'off',
+            'n/prefer-import/assert-strict': 'off',
+            'n/prefer-process-get-builtin-module': 'off',
+            'n/require-child-process-timeout': 'off',
+            // eslint-plugin-security
+            'security/detect-invisible-characters': 'off',
+            // eslint-plugin-unicorn
+            'unicorn/better-dom-traversing': 'off',
+            'unicorn/class-reference-in-static-methods': 'off',
+            'unicorn/comment-content': 'off',
+            'unicorn/consistent-compound-words': 'off',
+            'unicorn/consistent-conditional-object-spread': 'off',
+            'unicorn/consistent-export-decorator-position': 'off',
+            'unicorn/consistent-json-file-read': 'off',
+            'unicorn/consistent-optional-chaining': 'off',
+            'unicorn/consistent-template-literal-escape': 'off',
+            'unicorn/consistent-tuple-labels': 'off',
+            'unicorn/default-export-style': 'off',
+            'unicorn/dom-node-dataset': 'off',
+            'unicorn/explicit-timer-delay': 'off',
+            'unicorn/isolated-functions': 'off',
+            'unicorn/iteration-fallback-style': 'off',
+            'unicorn/name-replacements': 'off',
+            'unicorn/no-array-concat-in-loop': 'off',
+            'unicorn/no-array-fill-with-reference-type': 'off',
+            'unicorn/no-array-from-fill': 'off',
+            'unicorn/no-array-front-mutation': 'off',
+            'unicorn/no-array-sort-for-min-max': 'off',
+            'unicorn/no-async-iterator-callback': 'off',
+            'unicorn/no-async-promise-finally': 'off',
+            'unicorn/no-blob-to-file': 'off',
+            'unicorn/no-boolean-sort-comparator': 'off',
+            'unicorn/no-break-in-nested-loop': 'off',
+            'unicorn/no-canvas-to-image': 'off',
+            'unicorn/no-chained-comparison': 'off',
+            'unicorn/no-collection-bracket-access': 'off',
+            'unicorn/no-computed-property-existence-check': 'off',
+            'unicorn/no-conflicting-constraints': 'off',
+            'unicorn/no-confusing-array-splice': 'off',
+            'unicorn/no-confusing-array-with': 'off',
+            'unicorn/no-constant-zero-expression': 'off',
+            'unicorn/no-declarations-before-early-exit': 'off',
+            'unicorn/no-double-comparison': 'off',
+            'unicorn/no-duplicate-if-branches': 'off',
+            'unicorn/no-duplicate-logical-operands': 'off',
+            'unicorn/no-duplicate-loops': 'off',
+            'unicorn/no-duplicate-set-values': 'off',
+            'unicorn/no-error-property-assignment': 'off',
+            'unicorn/no-exports-in-scripts': 'off',
+            'unicorn/no-global-object-property-assignment': 'off',
+            'unicorn/no-impossible-length-comparison': 'off',
+            'unicorn/no-incomplete-accessor-override': 'off',
+            'unicorn/no-incorrect-query-selector': 'off',
+            'unicorn/no-incorrect-template-string-interpolation': 'off',
+            'unicorn/no-ineffective-csp-directives': 'off',
+            'unicorn/no-invalid-boolean-attribute-value': 'off',
+            'unicorn/no-invalid-character-comparison': 'off',
+            'unicorn/no-invalid-dom-token': 'off',
+            'unicorn/no-invalid-file-input-accept': 'off',
+            'unicorn/no-invalid-integrity': 'off',
+            'unicorn/no-invalid-intl-options': 'off',
+            'unicorn/no-invalid-property-descriptor': 'off',
+            'unicorn/no-invalid-response-options': 'off',
+            'unicorn/no-invalid-style-set-property': 'off',
+            'unicorn/no-invalid-temporal-arithmetic': 'off',
+            'unicorn/no-invalid-url-protocol-comparison': 'off',
+            'unicorn/no-invalid-well-known-symbol-methods': 'off',
+            'unicorn/no-late-current-target-access': 'off',
+            'unicorn/no-late-event-control': 'off',
+            'unicorn/no-loop-iterable-mutation': 'off',
+            'unicorn/no-mismatched-map-key': 'off',
+            'unicorn/no-misrefactored-assignment': 'off',
+            'unicorn/no-missing-local-resource': 'off',
+            'unicorn/no-negated-array-predicate': 'off',
+            'unicorn/no-negated-comparison': 'off',
+            'unicorn/no-non-function-verb-prefix': 'off',
+            'unicorn/no-nonstandard-builtin-properties': 'off',
+            'unicorn/no-object-methods-with-collections': 'off',
+            'unicorn/no-optional-chaining-on-undeclared-variable': 'off',
+            'unicorn/no-prevent-default-in-passive-listener': 'off',
+            'unicorn/no-redundant-comparison': 'off',
+            'unicorn/no-repeated-call-wrappers': 'off',
+            'unicorn/no-return-array-push': 'off',
+            'unicorn/no-selector-as-dom-name': 'off',
+            'unicorn/no-shorthand-property-overrides': 'off',
+            'unicorn/no-subtraction-comparison': 'off',
+            'unicorn/no-this-outside-of-class': 'off',
+            'unicorn/no-top-level-assignment-in-function': 'off',
+            'unicorn/no-top-level-side-effects': 'off',
+            'unicorn/no-transition-all': 'off',
+            'unicorn/no-uncalled-method': 'off',
+            'unicorn/no-undeclared-class-members': 'off',
+            'unicorn/no-unnecessary-fetch-options': 'off',
+            'unicorn/no-unnecessary-global-this': 'off',
+            'unicorn/no-unnecessary-nested-ternary': 'off',
+            'unicorn/no-unnecessary-parameters': 'off',
+            'unicorn/no-unnecessary-splice': 'off',
+            'unicorn/no-unnecessary-string-trim': 'off',
+            'unicorn/no-unreadable-for-of-expression': 'off',
+            'unicorn/no-unreadable-new-expression': 'off',
+            'unicorn/no-unreadable-object-destructuring': 'off',
+            'unicorn/no-unsafe-buffer-conversion': 'off',
+            'unicorn/no-unsafe-dom-html': 'off',
+            'unicorn/no-unsafe-json-serialization': 'off',
+            'unicorn/no-unsafe-promise-all-settled-values': 'off',
+            'unicorn/no-unsafe-property-key': 'off',
+            'unicorn/no-unsafe-sqlite-interpolation': 'off',
+            'unicorn/no-unused-builtin-method-return': 'off',
+            'unicorn/no-unused-iterator-helper': 'off',
+            'unicorn/no-url-in-search-params': 'off',
+            'unicorn/no-useless-compound-assignment': 'off',
+            'unicorn/no-useless-continue': 'off',
+            'unicorn/no-useless-delete-check': 'off',
+            'unicorn/no-useless-else': 'off',
+            'unicorn/no-useless-iterator-to-array': 'off',
+            'unicorn/no-useless-logical-operand': 'off',
+            'unicorn/no-useless-override': 'off',
+            'unicorn/no-useless-re-export': 'off',
+            'unicorn/no-useless-recursion': 'off',
+            'unicorn/no-useless-set-construction': 'off',
+            'unicorn/no-using-resource-escape': 'off',
+            'unicorn/prefer-add-event-listener-options': 'off',
+            'unicorn/prefer-aggregate-error': 'off',
+            'unicorn/prefer-array-from-map': 'off',
+            'unicorn/prefer-array-from-range': 'off',
+            'unicorn/prefer-array-iterable-methods': 'off',
+            'unicorn/prefer-array-last-methods': 'off',
+            'unicorn/prefer-array-slice': 'off',
+            'unicorn/prefer-block-statement-over-iife': 'off',
+            'unicorn/prefer-boolean-return': 'off',
+            'unicorn/prefer-combined-guards': 'off',
+            'unicorn/prefer-direct-iteration': 'off',
+            'unicorn/prefer-dom-node-replace-children': 'off',
+            'unicorn/prefer-early-return': 'off',
+            'unicorn/prefer-else-if': 'off',
+            'unicorn/prefer-escaped-irregular-whitespace': 'off',
+            'unicorn/prefer-flat-math-min-max': 'off',
+            'unicorn/prefer-has-check': 'off',
+            'unicorn/prefer-hoisting-branch-code': 'off',
+            'unicorn/prefer-https': 'off',
+            'unicorn/prefer-identifier-import-export-specifiers': 'off',
+            'unicorn/prefer-includes-over-repeated-comparisons': 'off',
+            'unicorn/prefer-iterable-in-constructor': 'off',
+            'unicorn/prefer-iterator-to-array-at-end': 'off',
+            'unicorn/prefer-literal-ascii': 'off',
+            'unicorn/prefer-location-assign': 'off',
+            'unicorn/prefer-map-from-entries': 'off',
+            'unicorn/prefer-math-abs': 'off',
+            'unicorn/prefer-math-constants': 'off',
+            'unicorn/prefer-number-coercion': 'off',
+            'unicorn/prefer-number-is-safe-integer': 'off',
+            'unicorn/prefer-object-define-properties': 'off',
+            'unicorn/prefer-object-destructuring-defaults': 'off',
+            'unicorn/prefer-object-iterable-methods': 'off',
+            'unicorn/prefer-observer-apis': 'off',
+            'unicorn/prefer-options-parameter': 'off',
+            'unicorn/prefer-path2d': 'off',
+            'unicorn/prefer-private-class-fields': 'off',
+            'unicorn/prefer-promise-static-methods': 'off',
+            'unicorn/prefer-queue-microtask': 'off',
+            'unicorn/prefer-scoped-selector': 'off',
+            'unicorn/prefer-short-escape-sequences': 'off',
+            'unicorn/prefer-simple-condition-first': 'off',
+            'unicorn/prefer-simple-sort-comparator': 'off',
+            'unicorn/prefer-simplified-conditions': 'off',
+            'unicorn/prefer-single-array-predicate': 'off',
+            'unicorn/prefer-single-object-destructuring': 'off',
+            'unicorn/prefer-single-replace': 'off',
+            'unicorn/prefer-smaller-scope': 'off',
+            'unicorn/prefer-split-limit': 'off',
+            'unicorn/prefer-string-match-all': 'off',
+            'unicorn/prefer-string-pad-start-end': 'off',
+            'unicorn/prefer-string-repeat': 'off',
+            'unicorn/prefer-temporal-conversion': 'off',
+            'unicorn/prefer-toggle-attribute': 'off',
+            'unicorn/prefer-type-literal-last': 'off',
+            'unicorn/prefer-unary-minus': 'off',
+            'unicorn/prefer-unicode-code-point-escapes': 'off',
+            'unicorn/prefer-url-href': 'off',
+            'unicorn/prefer-url-search-parameters': 'off',
+            'unicorn/prefer-while-loop-condition': 'off',
+            'unicorn/require-css-escape': 'off',
+            'unicorn/require-passive-events': 'off',
+            'unicorn/require-proxy-trap-boolean-return': 'off',
+            'unicorn/require-spread-parentheses': 'off',
+            'unicorn/require-text-decoder-streaming': 'off',
+            'unicorn/switch-case-break-position': 'off',
+            'unicorn/try-complexity': 'off',
+            'unicorn/no-adjacent-block-comments': 'off',
+            'unicorn/no-caught-error-message-rewrite': 'off',
+            'unicorn/no-magic-escape-sequences': 'off',
+            'unicorn/no-two-element-array-literal-loop': 'off',
+            'unicorn/prefer-map-get': 'off',
+            'unicorn/prefer-named-character-references': 'off',
+            'unicorn/prefer-string-coercion': 'off',
+            // eslint-plugin-cypress
+            'cypress/no-and': 'off',
+            'cypress/no-unnecessary-assertions': 'off',
+            'cypress/prefer-cypress-actions': 'off',
+            // eslint-plugin-jest-dom
+            'jest-dom/prefer-pressed': 'off',
+            'jest-dom/prefer-to-be-invalid': 'off',
+            // eslint-plugin-rxjs-x
+            'rxjs-x/no-ignored-default-value': 'off',
+            'rxjs-x/no-misused-observables': 'off',
+            'rxjs-x/no-subscribe-in-pipe': 'off',
+            'rxjs-x/prefer-root-operators': 'off',
+        },
+    },
+    {
+        files: typescriptFiles,
+        rules: {
+            'no-loop-func': 'off',
+            'no-restricted-imports': 'off',
+        },
+    },
+    {
+        files: ['**/*.component.html'],
+        rules: {
+            // Keeps the v0.27.0 check that a click has a key event, without a key code
+            '@angular-eslint/template/click-events-have-key-events': ['error', {
+                requireKeyCode: false,
+            }],
+        },
+    },
+]);
+----
 
 
 == From `v0.26.0` to `v0.27.0`
