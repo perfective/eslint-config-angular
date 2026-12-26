@@ -18,7 +18,7 @@ Migration between minor versions follows the same steps:
 +
 * *Update ESLint to v10 and the peer dependencies*:
 +
-_If explicitly configured in `package.json`_
+_If explicitly configured in_ `package.json`
 +
 ** `@angular-eslint/eslint-plugin`, `@angular-eslint/eslint-plugin-template`,
 and `@angular-eslint/template-parser` to `^22.9.0`;
