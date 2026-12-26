@@ -1,6 +1,6 @@
 = Migration Guide
 :eslint-angular-template-rules: https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules
-:eslint-config-migration: https://github.com/perfective/eslint-config/blob/v0.35.1/MIGRATION_GUIDE.adoc
+:eslint-config-migration: https://github.com/perfective/eslint-config/blob/v0.36.0/MIGRATION_GUIDE.adoc
 
 Migration between minor versions follows the same steps:
 
@@ -21,12 +21,21 @@ Migration between minor versions follows the same steps:
 _If explicitly configured in `package.json`_
 +
 ** `@angular-eslint/eslint-plugin`, `@angular-eslint/eslint-plugin-template`,
-and `@angular-eslint/template-parser` to `^22.8.0`;
-** `@perfective/eslint-config` to `~0.35.1`;
-** `eslint` to `^10.16.0`;
-** `eslint-plugin-rxjs-x` to `^1.0.7`;
+and `@angular-eslint/template-parser` to `^22.9.0`;
+** `@perfective/eslint-config` to `~0.36.0`;
+** `eslint` to `^10.17.0`;
+** `eslint-plugin-rxjs-x` to `^1.0.8`;
 ** `eslint-plugin-rxjs-angular-x` to `^1.0.1`;
 ** replace `eslint-plugin-import` with `eslint-plugin-import-x`.
++
+npm installs the required peer dependencies of `@perfective/eslint-config`,
+including `eslint-plugin-unicorn` v81 (a new major version).
+If your `package.json` lists a required peer of that package
+(for example, `eslint`, `typescript-eslint`, or `eslint-plugin-unicorn`),
+update it in the same command.
+Otherwise, npm fails with `ERESOLVE`.
+Install the optional plugins that you use with the versions in those `peerDependencies`
+(for example, `eslint-plugin-jest@^29.18.3` and `eslint-plugin-cypress@^7.3.0`).
 +
 * *Rename the `import/*` rules to `import-x/*`*
 in your configs and in the `eslint-disable` comments.
@@ -39,7 +48,47 @@ in the "From `v0.34.0` to `v0.35.0`" section of its `link:{eslint-config-migrati
 including its list of the new and stricter rules to disable.
 `eslint-plugin-rxjs-x` stays a required peer dependency of this package.
 +
-* *Disable and gradually enable new rules*:
+* *Add `transitiveDependencies` to the `ImportNoExtraneousDependencies` objects*
++
+The `ImportNoExtraneousDependencies` interface (`@perfective/eslint-config/import`)
+has a new required `transitiveDependencies: Record<string, string[]>` property.
+`importNoExtraneousDependencies()` sets it to `{}`.
+An object that you type with the interface fails to compile (`TS2741`)
+until it has `transitiveDependencies`.
++
+* *Remove the `import-x/no-unused-modules` workaround*
++
+`eslint-plugin-import-x` no longer prints a warning about the `FileEnumerator` API on ESLint v10.
+If you followed the `v0.35.0` guide to hide that warning, remove the workaround:
+** remove the `'import-x/no-unused-modules': 'off'` entry that you added only to hide the warning;
+** remove the `suppressMissingFileEnumeratorAPIWarning` option: it is deprecated and has no effect.
++
+The config enables neither `missingExports` nor `unusedExports`,
+so the rule still reports nothing by default.
++
+* *Keep the previous key-code behavior while you migrate*
++
+`@angular-eslint/template/click-events-have-key-events` is already an error in `v0.27.0`.
+This release sets `requireKeyCode: true`.
+To keep the previous check while you add key codes, set `requireKeyCode` to `false`.
+Turning the rule `'off'` also drops the check that a click has a key event.
++
+* *Follow the `v0.36.0` steps of `@perfective/eslint-config`*
+in the "From `v0.35.0` to `v0.36.0`" section of its `link:{eslint-config-migration}[migration guide]`.
++
+* *Disable and gradually enable new and stricter rules*:
++
+The example turns off the newly enabled Angular rules,
+and the new and stricter rules of `@perfective/eslint-config` `0.36.0`.
+The `0.36.0` list includes the newly enabled rules,
+the rule that changed from a warning to an error,
+the rules with stricter options,
+and the rules that report more after the plugin updates.
+Merge these entries into the `rules` of your existing config objects:
+a key that is already in the object fails `no-dupe-keys`.
+ESLint accepts `'off'` for a rule of a plugin that no config registers,
+so you can keep the entries of the optional plugins that you do not use.
+The `0.35.0` rules to disable stay in the linked base migration guide.
 +
 .eslint.config.js
 [source,javascript]
@@ -50,17 +99,64 @@ export default perfectiveEslintAngularConfig([
     // ...Optional plugins configs...
     {
         rules: {
+            // Angular rules that are new or stricter in this release
             '@angular-eslint/computed-must-return': 'off',
             '@angular-eslint/no-global-document': 'off',
             '@angular-eslint/no-implicit-take-until-destroyed': 'off',
             '@angular-eslint/reactive-context-must-read-signal': 'off',
-            '@angular-eslint/template/click-events-have-key-events': 'off', // Now requires a key code
+            '@angular-eslint/template/click-events-have-key-events': ['error', {
+                requireKeyCode: false,
+            }],
             '@angular-eslint/template/no-multi-token-class-key': 'off',
             '@angular-eslint/template/no-non-null-assertion': 'off',
             '@angular-eslint/template/no-outerhtml': 'off',
             '@angular-eslint/template/prefer-class-binding': 'off',
             '@angular-eslint/template/prefer-let-for-async-pipe': 'off',
             '@angular-eslint/template/require-switch-default': 'off',
+            // Existing @perfective/eslint-config rules that report more problems
+            'func-name-matching': 'off',
+            'no-proto': 'off',
+            '@stylistic/indent': 'off',
+            '@stylistic/max-len': 'off',
+            '@typescript-eslint/no-redundant-type-constituents': 'off',
+            '@typescript-eslint/no-unnecessary-type-assertion': 'off',
+            '@typescript-eslint/prefer-optional-chain': 'off',
+            'import-x/export': 'off',
+            'import-x/namespace': 'off',
+            'import-x/no-cycle': 'off',
+            'import-x/no-default-export': 'off',
+            'import-x/no-duplicates': 'off',
+            'import-x/no-import-module-exports': 'off',
+            'import-x/no-unresolved': 'off',
+            'jsdoc/check-param-names': 'off',
+            'jsdoc/imports-as-dependencies': 'off',
+            'jsdoc/no-undefined-types': 'off',
+            'jsdoc/require-description-complete-sentence': 'off',
+            'jsdoc/require-rejects': 'off',
+            'rxjs-x/no-internal': 'off',
+            'unicorn/custom-error-definition': 'off',
+            'unicorn/no-invalid-argument-count': 'off',
+            'unicorn/no-unnecessary-array-flat-map': 'off',
+            'unicorn/no-unnecessary-default-arguments': 'off',
+            'unicorn/no-unsafe-string-replacement': 'off',
+            'unicorn/no-useless-spread': 'off',
+            'unicorn/prefer-class-fields': 'off',
+            'unicorn/prefer-default-parameters': 'off',
+            'unicorn/prefer-import-meta-properties': 'off',
+            'unicorn/prefer-minimal-ternary': 'off',
+            'unicorn/prefer-modern-dom-apis': 'off',
+            // New @perfective/eslint-config rules
+            '@typescript-eslint/no-unsafe-operand': 'off',
+            '@typescript-eslint/no-unused-destructure-type-properties': 'off',
+            'cypress/prefer-cypress-actions': 'off',
+            'import-x/no-self-package-import': 'off',
+            'unicorn/no-adjacent-block-comments': 'off',
+            'unicorn/no-caught-error-message-rewrite': 'off',
+            'unicorn/no-magic-escape-sequences': 'off',
+            'unicorn/no-two-element-array-literal-loop': 'off',
+            'unicorn/prefer-map-get': 'off',
+            'unicorn/prefer-named-character-references': 'off',
+            'unicorn/prefer-string-coercion': 'off',
         },
     },
 ]);
