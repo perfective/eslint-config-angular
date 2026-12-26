@@ -37,17 +37,13 @@ Otherwise, npm fails with `ERESOLVE`.
 Install the optional plugins that you use with the versions in those `peerDependencies`
 (for example, `eslint-plugin-jest@^29.18.3` and `eslint-plugin-cypress@^7.3.0`).
 +
-* *Rename the `import/*` rules and settings to `import-x/*`*
-+
-Rename each `import/*` rule in your configs and in the `eslint-disable` comments.
-Rename each `import/*` setting too, including `import/resolver`.
-`eslint-plugin-import-x` ignores the old settings without an error.
-Remove overrides and inline directives for `import/enforce-node-protocol-usage`.
-Do not rename that rule to `import-x/enforce-node-protocol-usage`:
-`eslint-plugin-import-x` has no such rule, and ESLint fails configuration validation.
-Use the enabled `unicorn/prefer-node-protocol` rule.
-The "From `v0.34.0` to `v0.35.0`" section of the base `link:{eslint-config-migration}[migration guide]`
-has the same rename step.
+* *Rename the `import/*` rules to `import-x/*`*
+in your configs and in the `eslint-disable` comments.
+Also rename the `import/*` settings (for example, `import/resolver`, `import/parsers`, and `import/extensions`)
+to `import-x/*`.
+`eslint-plugin-import-x` has no `enforce-node-protocol-usage` rule:
+remove the overrides and the `eslint-disable` comments of `import/enforce-node-protocol-usage`,
+and use `unicorn/prefer-node-protocol` instead.
 +
 * *Remove `@angular-eslint/no-conflicting-lifecycle`*
 from your configs and `eslint-disable` comments, as the plugin no longer has it.
@@ -79,30 +75,25 @@ so the rule still reports nothing by default.
 +
 `@angular-eslint/template/click-events-have-key-events` is already an error in `v0.27.0`.
 This release sets `requireKeyCode: true`.
-To keep the previous check while you add key codes, set `requireKeyCode` to `false`.
+To keep the previous check while you add key codes, set `requireKeyCode` to `false`
+in a config object for `**/*.component.html` (see the example below).
+The `@angular-eslint/template` plugin is registered only for these files,
+so an unscoped `'error'` entry fails with `Could not find plugin "@angular-eslint/template"`
+on `.ts` and `.js` files.
 Turning the rule `'off'` also drops the check that a click has a key event.
-Put that override in a config object with `files: ['**/*.component.html']`.
-`angularTemplateConfig()` registers `@angular-eslint/template` only for component templates.
-An unscoped override fails ESLint on `.ts` and `.js` files
-with `Could not find plugin "@angular-eslint/template"`.
 +
-* *Expect stricter checks from two existing Angular rules*
+* *Simplify conditions and migrate to `model()` where the existing Angular rules report more*
 +
-`@angular-eslint/template/conditional-complexity` now checks control flow such as `@if`.
-`@if (a && b && c && d)` exceeds the configured limit of 2.
-Simplify the condition, or extract it.
-`@angular-eslint/prefer-signal-model` now reports matching `input.required()` and `output()` pairs.
-Migrate an eligible pair to `model.required()`.
-The fixer can rewrite the removed output's `.emit()` calls to `.set()`.
-Both examples passed these checks in `v0.27.0`.
-For a gradual rollout, turn the two rules `'off'` until the code is updated.
+`@angular-eslint/template/conditional-complexity` also checks control flow blocks.
+For example, it reports `@if (a && b && c && d) { … }`.
+Move the condition into a component property, a `computed()` signal, or a pipe.
 +
-* *Component templates no longer run the base rules*
+`@angular-eslint/prefer-signal-model` also reports `input.required()` and `output()` pairs
+(for example, `value = input.required<string>()` and `valueChange = output<string>()`).
+Replace each pair with `model.required()`:
+the fixer rewrites the `.emit()` calls of the removed output to `.set()`.
 +
-`@perfective/eslint-config` `0.35.0` applies its core rules and required plugins
-only to JavaScript and TypeScript files.
-Reports such as `@stylistic/eol-last` no longer appear on `*.component.html`.
-The Angular template rules still run.
+To migrate gradually, turn these rules off and enable them later (see the example below).
 +
 * *Follow the `v0.36.0` steps of `@perfective/eslint-config`*
 in the "From `v0.35.0` to `v0.36.0`" section of its `link:{eslint-config-migration}[migration guide]`.
@@ -110,6 +101,7 @@ in the "From `v0.35.0` to `v0.36.0`" section of its `link:{eslint-config-migrati
 * *Disable and gradually enable new and stricter rules*:
 +
 The example turns off the newly enabled Angular rules,
+the two existing Angular rules that report more,
 and the new and stricter rules of `@perfective/eslint-config` `0.36.0`.
 The `0.36.0` list includes the newly enabled rules,
 the rule that changed from a warning to an error,
@@ -134,9 +126,9 @@ export default perfectiveEslintAngularConfig([
             '@angular-eslint/computed-must-return': 'off',
             '@angular-eslint/no-global-document': 'off',
             '@angular-eslint/no-implicit-take-until-destroyed': 'off',
-            '@angular-eslint/prefer-signal-model': 'off',
             '@angular-eslint/reactive-context-must-read-signal': 'off',
-            '@angular-eslint/template/conditional-complexity': 'off',
+            '@angular-eslint/prefer-signal-model': 'off', // Also reports input.required() pairs
+            '@angular-eslint/template/conditional-complexity': 'off', // Also checks control flow blocks
             '@angular-eslint/template/no-multi-token-class-key': 'off',
             '@angular-eslint/template/no-non-null-assertion': 'off',
             '@angular-eslint/template/no-outerhtml': 'off',
@@ -192,6 +184,7 @@ export default perfectiveEslintAngularConfig([
     {
         files: ['**/*.component.html'],
         rules: {
+            // Keeps the v0.27.0 check that a click has a key event, without a key code
             '@angular-eslint/template/click-events-have-key-events': ['error', {
                 requireKeyCode: false,
             }],
