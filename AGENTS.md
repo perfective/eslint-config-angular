@@ -124,7 +124,7 @@ Common setup:
   and it pins the actions in the `npm` job.
   `Cursor Review`, `Workflow Change`, and `Issue Queue` call reusable workflows
   and do not check out the repository.
-- The Claude, Dependency Review, Cursor Fix, and Publish PR jobs use Node.js `26.14.0`,
+- The Claude, Dependency Review, Cursor Fix, and Publish PR jobs use Node.js `26.15.1`,
   the `CLAUDE_CODE_OAUTH_TOKEN` organization secret of `perfective`, and the Claude GitHub App.
   Each caller passes that secret by name.
   It stays an organization secret.
@@ -179,6 +179,8 @@ It passes `run-tests: true` and leaves `node-versions` at the default (Node.js 2
 `pull-requests: write` covers the `pull-requests: read` permission of its `resolve` job.
 `dependency-review.yaml` grants those permissions and `actions: write`,
 so its `supersede` job can cancel older runs.
+The `trust` job of that reusable workflow needs `contents: read`,
+which `contents: write` covers.
 `cursor-fix.yaml` grants `actions: read`, `contents: write`, `pull-requests: write`,
 `issues: write`, and `id-token: write`.
 Each of those three callers passes only `CLAUDE_CODE_OAUTH_TOKEN`, by name.
@@ -210,7 +212,7 @@ A request on a Publish PR is a PR comment (`issue_comment`).
 The callers do not use `secrets: inherit`.
 
 Pin the full commit SHA of a release of `perfective/ts.build`, with the release in a comment,
-for example `@0ffff8c6fac0a7a383e4b01e51ed1d17e5afd713 # v0.24.0`.
+for example `@0df2a29497ed2e9178f24c3e524ba819dff8e3c8 # v0.25.0`.
 Do not use a branch, a tag without the SHA, or a bare SHA.
 All callers use the same release.
 Renovate proposes a new pin when `perfective/ts.build` publishes a release (see `renovate.json`).
@@ -222,7 +224,8 @@ The maintainer examines it.
 
 `publish.yaml` calls `reusable-publish.yaml` of `perfective/ts.build` for `verify` and `build`.
 The `package` job grants only `contents: read`.
-It passes `run-tests: true` and leaves `node-version` at the default (Node.js 26.14.0).
+It passes `run-tests: true` and leaves `node-version` at the default (Node.js 26.15.1).
+It leaves `run-integration-tests` at the default (`false`): this repository has no integration tests.
 It sets no concurrency group and does not use `secrets: inherit`.
 `verify` reads `vars.RELEASE_SIGNING_KEYS` and `vars.RELEASE_SIGNING_GPG_KEYS` of this repository.
 A called workflow uses the `vars` of the caller, so these are not inputs.
@@ -232,6 +235,11 @@ It is a copy of the `npm` job in `publish.yaml` of `perfective/ts.build`.
 A later change to that job needs the same change here,
 until the job moves into `reusable-publish.yaml`
 (see the roadmap of `perfective/ts.build`).
+That job loads `perfective/ts.build/.github/actions/npm-publish`
+at the same commit SHA as the reusable workflows.
+This caller pins that action by commit SHA.
+`$/.github/actions/npm-publish` is valid in `perfective/ts.build` only:
+The `$/` prefix names the repository of the workflow file.
 Only the `npm` job has `id-token: write`.
 It also has `actions: write`,
 so it can list, download, and delete a pending publish, and record one.
@@ -327,9 +335,9 @@ A later push does not cancel the run that adds the `workflow-change` label.
 The caller has no `pull_request_review` or `pull_request_review_comment` trigger.
 The caller grants `contents: read`, `pull-requests: write`, and `issues: write`.
 The check is `flag / Flag workflow changes`.
-`watched_path` in the reusable workflow is the only list of watched paths:
-`.github/workflows/**`, `.claude/**`, `.agents/**`, `.cursor/**`, `AGENTS.md`, `CLAUDE.md`, `.mcp.json`,
-`renovate.json`, and `.github/CODEOWNERS`.
+`watchedPath` in the reusable workflow is the only list of watched paths:
+`.github/workflows/**`, `.github/actions/**`, `.claude/**`, `.agents/**`, `.cursor/**`,
+`AGENTS.md`, `CLAUDE.md`, `.mcp.json`, `renovate.json`, and `.github/CODEOWNERS`.
 The job passes when the head changes none of them.
 It runs on each pull request.
 A pull request from a branch in this repository runs its own version of its `pull_request` workflows,
@@ -724,13 +732,14 @@ Release procedure:
       for up to 40 minutes.
       npm can accept a publish and show it only after its publish-time scan,
       and the next publish must select its dist-tag from the state after this one.
-      The job writes the pending record as soon as `npm publish` returns.
+      The job writes the pending record before `npm publish` starts.
       A 4xx rejection removes it
       (`E401`, `ENEEDAUTH`, `E404`, `E403`, `E400`, and `E422`),
       except `E403` for "cannot publish over the previously published versions",
       which means npm already has the version.
       A lost response keeps the record
       (`ETIMEDOUT`, `ECONNRESET`, `EAI_AGAIN`, and `E5xx`).
+      So does npm that cannot start: the step exits 127 or 126.
       The upload uses `if: always()`, so a cancellation still uploads the record.
       The record is removed when the registry shows the version and its dist-tag.
       When a lost response kept a record that starts a new line,
@@ -791,6 +800,8 @@ Release procedure:
       until it moves into `reusable-publish.yaml` (see the roadmap of `perfective/ts.build`).
       The `npm` job here is a copy of the `npm` job in `publish.yaml` of `perfective/ts.build`.
       A later change there needs the same change here.
+      The publish step uses `perfective/ts.build/.github/actions/npm-publish`
+      at the same commit SHA as the reusable workflows.
 5. The maintainer makes the GitHub Release manually from the signed tag.
    For a prerelease, the maintainer marks the GitHub Release as a prerelease.
    GitHub Actions must not make the release (`GITHUB_TOKEN` releases are not part of this procedure;
@@ -903,9 +914,11 @@ Other agents must read the `SKILL.md` files directly.
   `pull_request` runs the workflow file of the pull request, and a pin update changes that file.
   The caller `if` keeps that workflow from running with the write token and the Claude secret.
   The reusable workflow repeats the same branch check.
-- Before the review, the `supersede` job cancels the older unfinished Dependency Review runs of the PR.
-  That job is outside the `claude-<number>` lock.
-  It does not cancel a Claude or Cursor Fix job on the branch.
+- Before the review, the `trust` job confirms that the reusable workflow loads its actions
+  from the pinned `perfective/ts.build` commit.
+  Then the `supersede` job cancels the older unfinished Dependency Review runs of the PR.
+  Those jobs are outside the `claude-<number>` lock.
+  `supersede` does not cancel a Claude or Cursor Fix job on the branch.
   The review job then waits in that lock.
 - Inside the lock, the job reviews the PR only when the head of the event is still the branch tip.
   It checks out that commit, not the branch name.
